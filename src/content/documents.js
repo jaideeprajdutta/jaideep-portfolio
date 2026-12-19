@@ -12,7 +12,7 @@ projects.forEach(project => {
   documents[`project-${project.id}`] = {
     id: `project-${project.id}`,
     title: project.name,
-    icon: 'Projects',
+    icon: 'projects',
     kind: 'project',
     subtitle: project.tagline,
     tags: project.tech,
@@ -24,43 +24,36 @@ projects.forEach(project => {
 });
 
 const photo = (id, title, image, caption) => {
-  documents[id] = { id, title, icon: 'Photo', kind: 'image', image, caption };
+  documents[id] = { id, title, icon: 'photo', kind: 'image', image, caption };
 };
 
-photo('photo-avatar', 'Pixel Avatar', avatar, 'Me, rendered in pixels.');
-photo('photo-scout', 'SCOUT screenshot', scoutShot, 'SCOUT running in a terminal.');
-photo('photo-peermart', 'PeerMart screenshot', peerMartShot, 'The PeerMart marketplace.');
-photo('photo-homeworth', 'HomeWorth AI screenshot', homeWorthShot, 'HomeWorth AI prediction output.');
-photo('photo-networklab', 'Network Lab screenshot', networkLab, 'Security lab work from the Oasis Infobyte internship.');
+photo('photo-avatar', 'pixel avatar', avatar, 'me, rendered in pixels.');
+photo('photo-scout', 'scout screenshot', scoutShot, 'scout running in a terminal.');
+photo('photo-peermart', 'peermart screenshot', peerMartShot, 'the peermart marketplace.');
+photo('photo-homeworth', 'homeworth ai screenshot', homeWorthShot, 'homeworth ai prediction output.');
+photo('photo-networklab', 'network lab screenshot', networkLab, 'security lab work from the oasis infobyte internship.');
 
 documents['readme'] = {
   id: 'readme',
-  title: 'Read Me',
-  icon: 'file',
+  title: 'read me',
+  icon: 'readme',
   kind: 'text',
-  subtitle: 'A quick tour of this computer',
+  subtitle: 'a small guide to this computer',
   sections: [
     {
-      heading: 'Welcome',
-      body: `This is my portfolio pretending to be a Windows 95 machine - because the desktop is more fun than a scroll bar. Everything on it is a real window you can move, resize, minimize and stack.`,
+      heading: 'welcome',
+      body: `this is my portfolio pretending to be a windows 95 machine. poke around - everything opens. double-click icons (double-tap on a phone), right-click things, and resize windows if you want.`,
     },
     {
-      heading: 'How to get around',
+      heading: 'getting around',
       bullets: [
-        'Double-click icons to open them (double-tap on a phone).',
-        'Right-click the desktop or an icon for a menu (long-press on a phone).',
-        'The Start button has every app, grouped the way Win95 would.',
-        'Windows can be dragged by their title bars, resized from the corner, minimized to the taskbar, maximized with the middle button, and closed with the X.',
-      ],
-    },
-    {
-      heading: 'Things to try',
-      bullets: [
-        'My Computer → explore the folders like a file explorer.',
-        'Internet Explorer → the address bar actually browses (where sites allow embedding).',
-        'Command Prompt → type "help" and then "about".',
-        'Notepad → short notes I actually wrote.',
-        'Recycle Bin → where deleted icons and honest empty states go.',
+        'my computer: the big icon on the desktop, or start → accessories → my computer.',
+        'projects: my computer → projects. each one opens its own window with the details and links.',
+        'experience and education: my computer → work experience / education, or straight from the start menu.',
+        'growth & gtm: my computer → growth & gtm, or the start menu. it is not on the desktop.',
+        'project links and github: open a project window and use its buttons, or open the github app.',
+        'contact details: the mail app has my email, github, linkedin and x.',
+        'feeling brave: open the command prompt and type "help".',
       ],
     },
   ],

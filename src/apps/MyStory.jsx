@@ -13,22 +13,22 @@ export default function MyStory() {
 
   return (
     <PortfolioWindow
-      name="My Story"
+      name="my story"
       state={MyStoryExpand}
       setState={setMyStoryExpand}
-      icon="My Story"
+      icon="my story"
       width={660}
       height={490}
       statusLeft={`${storyChapters.length} chapter(s)`}
-      statusRight="42 KB"
+      statusRight="42 kb"
     >
       <div className="app_intro">
         <div className="story_head">
-          <img className="story_avatar" src={avatar} alt="Pixel avatar of Jaideep" />
+          <img className="story_avatar" src={avatar} alt="pixel avatar of jaideep" />
           <div>
-            <h2 className="app_title">My Story</h2>
+            <h2 className="app_title">my story</h2>
             <p className="app_subtitle">
-              Six chapters, no corporate voice. Skip around if you want.
+              six chapters, no corporate voice. skip around if you want.
             </p>
           </div>
         </div>
@@ -38,7 +38,7 @@ export default function MyStory() {
               {index + 1}. {chapter.title}
             </button>
           ))}
-          <button onClick={() => jumpTo('story-timeline')}>Timeline</button>
+          <button onClick={() => jumpTo('story-timeline')}>timeline</button>
         </div>
       </div>
 
@@ -53,7 +53,7 @@ export default function MyStory() {
       ))}
 
       <section className="story_timeline" id="story-timeline">
-        <h3 className="section_title">Timeline</h3>
+        <h3 className="section_title">timeline</h3>
         <ol className="timeline_list">
           {timeline.map(item => (
             <li key={item.title}>
@@ -73,7 +73,7 @@ export default function MyStory() {
         ))}
       </div>
 
-      <p className="app_signoff">- Jai</p>
+      <p className="app_signoff">- jai</p>
     </PortfolioWindow>
   );
 }

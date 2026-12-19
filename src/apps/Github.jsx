@@ -3,41 +3,14 @@ import UseContext from '../Context';
 import PortfolioWindow from '../components/PortfolioWindow';
 
 const repos = [
-  {
-    name: 'growthos',
-    desc: 'An AI Growth Operating System for digital-first businesses.',
-    lang: 'Python',
-  },
-  {
-    name: 'Indenture',
-    desc: 'Hybrid deterministic-semantic deal triage daemon. Event-driven pipeline routing and LLM state-machine for private credit origination.',
-    lang: 'TypeScript',
-  },
-  {
-    name: 'Peer-Mart',
-    desc: 'A peer-to-peer exchange platform built for educational institutions.',
-    lang: 'JavaScript',
-  },
-  {
-    name: 'ImpactOps',
-    desc: 'AI-powered backlog prioritization engine linking support tickets with Stripe MRR.',
-    lang: 'Python',
-  },
-  {
-    name: 'Agent-Foundry',
-    desc: 'Building intelligent systems with LLMs, RAG, agentic workflows, memory architectures and MCP.',
-    lang: 'Jupyter Notebook',
-  },
-  {
-    name: 'Scout-Tool',
-    desc: 'Passive recon + basic takeover checks CLI tool.',
-    lang: 'Python',
-  },
-  {
-    name: 'HomeWorth-AI',
-    desc: 'An AI real estate price predictor for California housing.',
-    lang: 'Python',
-  },
+  { name: 'growthos', desc: 'an ai growth operating system for digital-first businesses.', lang: 'python' },
+  { name: 'Indenture', desc: 'private-credit pipeline and workflow application.', lang: 'typescript' },
+  { name: 'Scout-Tool', desc: 'passive recon + basic takeover checks cli tool.', lang: 'python' },
+  { name: 'AI-Based-Junior-SOCAnalyst', desc: 'local network monitoring and ai-assisted alert triage.', lang: 'python' },
+  { name: 'Bharat-Pro', desc: 'service discovery with semantic search and voice interactions.', lang: 'javascript' },
+  { name: 'Peer-Mart', desc: 'a peer-to-peer exchange platform for educational institutions.', lang: 'javascript' },
+  { name: 'ImpactOps', desc: 'ai-powered backlog prioritization tying support tickets to stripe mrr.', lang: 'python' },
+  { name: 'Agent-Foundry', desc: 'intelligent systems with llms, rag, agentic workflows and mcp.', lang: 'jupyter notebook' },
 ];
 
 export default function Github() {
@@ -45,17 +18,17 @@ export default function Github() {
 
   return (
     <PortfolioWindow
-      name="GitHub"
+      name="github"
       state={GithubExpand}
       setState={setGithubExpand}
-      icon="GitHub"
+      icon="github"
       width={640}
       height={450}
-      statusLeft="7 repo(s)"
-      statusRight="2048 KB"
+      statusLeft={`${repos.length} repo(s)`}
+      statusRight="2048 kb"
     >
       <div className="app_intro">
-        <h2 className="app_title">GitHub</h2>
+        <h2 className="app_title">github</h2>
         <p className="app_subtitle">
           <a href="https://github.com/jaideeprajdutta" target="_blank" rel="noopener noreferrer">
             github.com/jaideeprajdutta
@@ -73,7 +46,7 @@ export default function Github() {
             rel="noopener noreferrer"
           >
             <div className="repo_head">
-              <h3>{repo.name}</h3>
+              <h3>{repo.name.toLowerCase()}</h3>
               <span className="tag">{repo.lang}</span>
             </div>
             <p>{repo.desc}</p>
@@ -82,12 +55,12 @@ export default function Github() {
       </div>
 
       <p className="git_note">
-        I skipped embedding a contribution graph - the live one is on{' '}
-        <a href="https://github.com/jaideeprajdutta" target="_blank" rel="noopener noreferrer">my GitHub profile</a>
+        i skipped embedding a contribution graph - the live one is on{' '}
+        <a href="https://github.com/jaideeprajdutta" target="_blank" rel="noopener noreferrer">my github profile</a>
         {' '}rather than a possibly-broken picture here.
       </p>
 
-      <p className="app_signoff">More repos, fewer descriptions. That's the GitHub way.</p>
+      <p className="app_signoff">more repos, fewer descriptions. that's the github way.</p>
     </PortfolioWindow>
   );
 }

@@ -6,21 +6,21 @@ import { imageMapping } from './function/AppFunctions';
 import { BsFillCaretRightFill } from 'react-icons/bs';
 
 const mainApps = [
-  'My Story',
-  'Experience',
-  'Projects',
-  'Growth & GTM',
-  'Education',
-  'Resume',
-  'GitHub',
-  'Mail',
+  'my story',
+  'experience',
+  'projects',
+  'growth & gtm',
+  'education',
+  'resume',
+  'github',
+  'mail',
 ];
 
 const accessories = [
-  'My Computer',
-  'Internet Explorer',
-  'Notepad',
-  'Command Prompt',
+  'my computer',
+  'internet explorer',
+  'notepad',
+  'command prompt',
 ];
 
 export default function Footer() {
@@ -52,7 +52,7 @@ export default function Footer() {
             const now = new Date();
             let hours = now.getHours();
             let minutes = now.getMinutes();
-            const meridiem = hours < 12 ? 'AM' : 'PM';
+            const meridiem = hours < 12 ? 'am' : 'pm';
             hours = hours % 12;
             hours = hours ? hours : 12;
             hours = (hours < 10 ? '0' : '') + hours;
@@ -111,7 +111,7 @@ export default function Footer() {
                 onKeyDown={(e) => e.key === 'Enter' && toggleStart(e)}
             >
                 <img src={startIcon} alt="" />
-                <h4>Start</h4>
+                <h4>start</h4>
             </div>
 
             {/* -------- RUNNING TASKS ON THE TASKBAR -------- */}
@@ -188,7 +188,7 @@ export default function Footer() {
                                 }}
                             >
                                 <img src={imageMapping('folder', 'folder')} alt="" />
-                                <span>Accessories</span>
+                                <span>accessories</span>
                                 <BsFillCaretRightFill className="start_arrow" />
                             </div>
 

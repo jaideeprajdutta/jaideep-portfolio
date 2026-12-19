@@ -41,10 +41,22 @@ function App() {
     try {
       const parsed = JSON.parse(stored);
       if (!Array.isArray(parsed)) return iconInfo;
-      const known = new Set(iconInfo.map(i => i.name));
-      return parsed
-        .filter(i => known.has(i.name))
-        .map(i => ({ ...iconInfo.find(d => d.name === i.name), ...i }));
+
+      const mapped = parsed.reduce((acc, item) => {
+        const def = iconInfo.find(d => d.name.toLowerCase() === String(item.name).toLowerCase());
+        if (!def) return acc;
+        acc.push({ ...def, ...item, name: def.name, pic: def.pic });
+        return acc;
+      }, []);
+
+      // newly added default icons (like readme) should still appear
+      iconInfo.forEach(def => {
+        if (def.name === 'readme' && !mapped.some(i => i.name === def.name)) {
+          mapped.push(def);
+        }
+      });
+
+      return mapped;
     } catch {
       return iconInfo;
     }
@@ -53,7 +65,12 @@ function App() {
   const [binRestoreArr, setBinRestoreArr] = useState(() => {
     try {
       const stored = localStorage.getItem(STORAGE_RESTORE);
-      return stored ? JSON.parse(stored) : [];
+      const parsed = stored ? JSON.parse(stored) : [];
+      if (!Array.isArray(parsed)) return [];
+      return parsed.map(entry => {
+        const def = iconInfo.find(d => d.name.toLowerCase() === String(entry.name).toLowerCase());
+        return def ? { ...entry, name: def.name } : entry;
+      });
     } catch {
       return [];
     }
@@ -233,19 +250,19 @@ function App() {
   // ---------------- window registry helpers ----------------
   function ObjectState() {
     const staticItems = [
-      { name: 'My Story', setter: setMyStoryExpand, usestate: MyStoryExpand },
-      { name: 'Experience', setter: setExperienceExpand, usestate: ExperienceExpand },
-      { name: 'Projects', setter: setProjectsExpand, usestate: ProjectsExpand },
-      { name: 'Growth & GTM', setter: setGrowthExpand, usestate: GrowthExpand },
-      { name: 'Education', setter: setEducationExpand, usestate: EducationExpand },
-      { name: 'Resume', setter: setResumeExpand, usestate: ResumeExpand },
-      { name: 'GitHub', setter: setGithubExpand, usestate: GithubExpand },
-      { name: 'Mail', setter: setMailExpand, usestate: MailExpand },
-      { name: 'Notepad', setter: setNotepadExpand, usestate: NotepadExpand },
-      { name: 'Command Prompt', setter: setCommandPromptExpand, usestate: CommandPromptExpand },
-      { name: 'Internet Explorer', setter: setIEExpand, usestate: IEExpand },
-      { name: 'My Computer', setter: setMyComputerExpand, usestate: MyComputerExpand },
-      { name: 'Recycle Bin', setter: setBinExpand, usestate: BinExpand },
+      { name: 'my story', setter: setMyStoryExpand, usestate: MyStoryExpand },
+      { name: 'experience', setter: setExperienceExpand, usestate: ExperienceExpand },
+      { name: 'projects', setter: setProjectsExpand, usestate: ProjectsExpand },
+      { name: 'growth & gtm', setter: setGrowthExpand, usestate: GrowthExpand },
+      { name: 'education', setter: setEducationExpand, usestate: EducationExpand },
+      { name: 'resume', setter: setResumeExpand, usestate: ResumeExpand },
+      { name: 'github', setter: setGithubExpand, usestate: GithubExpand },
+      { name: 'mail', setter: setMailExpand, usestate: MailExpand },
+      { name: 'notepad', setter: setNotepadExpand, usestate: NotepadExpand },
+      { name: 'command prompt', setter: setCommandPromptExpand, usestate: CommandPromptExpand },
+      { name: 'internet explorer', setter: setIEExpand, usestate: IEExpand },
+      { name: 'my computer', setter: setMyComputerExpand, usestate: MyComputerExpand },
+      { name: 'recycle bin', setter: setBinExpand, usestate: BinExpand },
     ];
 
     const docItems = docWindows.map(doc => ({
@@ -270,7 +287,14 @@ function App() {
     const allSetItems = ObjectState();
 
     const item = allSetItems.find(i => i.name.toLowerCase().split(' ').join('') === lowerCaseName);
-    if (!item) return;
+    if (!item) {
+      // documents (like the desktop readme) are not part of the window registry
+      const docEntry = Object.entries(documents).find(([, doc]) =>
+        doc.title.toLowerCase().split(' ').join('') === lowerCaseName
+      );
+      if (docEntry) openDocument(docEntry[0]);
+      return;
+    }
 
     const newZ = maxZindexRef.current + 1;
     item.setter(prev => ({
@@ -428,7 +452,7 @@ function App() {
         iconRect.top < binRect.bottom - offset &&
         iconRect.bottom > binRect.top + offset
       ) {
-        if (name === 'Recycle Bin') return;
+        if (name === 'recycle bin') return;
         setDropTargetFolder('RecycleBin');
       } else if (desktopRect) {
         setDropTargetFolder('Desktop');

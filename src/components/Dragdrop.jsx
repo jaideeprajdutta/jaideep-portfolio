@@ -130,8 +130,8 @@ function Dragdrop() {
               }}
             >
               <img 
-                src={icon.name === 'Recycle Bin' && recycleBinLength === 0 ? binEmp 
-                  : icon.name === 'Recycle Bin' && recycleBinLength > 0 ? bin 
+                src={icon.name === 'recycle bin' && recycleBinLength === 0 ? binEmp 
+                  : icon.name === 'recycle bin' && recycleBinLength > 0 ? bin 
                   : imageMapping(icon.pic)} alt={icon.name} className={icon.focus ? 'img_focus' : ''} 
                 style={iconImgSize(iconScreenSize)}
               />

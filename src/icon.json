@@ -1,7 +1,7 @@
 [
   {
-    "name": "My Computer",
-    "pic": "My Computer",
+    "name": "my computer",
+    "pic": "my computer",
     "folderId": "Desktop",
     "size": 64,
     "type": "Drive",
@@ -9,8 +9,8 @@
     "y": 1
   },
   {
-    "name": "Internet Explorer",
-    "pic": "Internet Explorer",
+    "name": "internet explorer",
+    "pic": "internet explorer",
     "folderId": "Desktop",
     "size": 512,
     "type": ".exe",
@@ -18,8 +18,8 @@
     "y": 2
   },
   {
-    "name": "My Story",
-    "pic": "My Story",
+    "name": "my story",
+    "pic": "my story",
     "folderId": "Desktop",
     "size": 64,
     "type": ".exe",
@@ -27,8 +27,8 @@
     "y": 3
   },
   {
-    "name": "Experience",
-    "pic": "Experience",
+    "name": "experience",
+    "pic": "experience",
     "folderId": "Desktop",
     "size": 128,
     "type": ".exe",
@@ -36,8 +36,8 @@
     "y": 4
   },
   {
-    "name": "Projects",
-    "pic": "Projects",
+    "name": "projects",
+    "pic": "projects",
     "folderId": "Desktop",
     "size": 256,
     "type": ".exe",
@@ -45,35 +45,35 @@
     "y": 5
   },
   {
-    "name": "Growth & GTM",
-    "pic": "Growth & GTM",
+    "name": "notepad",
+    "pic": "notepad",
     "folderId": "Desktop",
-    "size": 96,
+    "size": 32,
     "type": ".exe",
     "x": 2,
     "y": 1
   },
   {
-    "name": "Notepad",
-    "pic": "Notepad",
+    "name": "mail",
+    "pic": "mail",
     "folderId": "Desktop",
-    "size": 32,
+    "size": 16,
     "type": ".exe",
     "x": 2,
     "y": 2
   },
   {
-    "name": "Mail",
-    "pic": "Mail",
+    "name": "readme",
+    "pic": "readme",
     "folderId": "Desktop",
-    "size": 16,
-    "type": ".exe",
+    "size": 4,
+    "type": ".txt",
     "x": 2,
     "y": 3
   },
   {
-    "name": "Recycle Bin",
-    "pic": "Recycle Bin",
+    "name": "recycle bin",
+    "pic": "recycle bin",
     "folderId": "Desktop",
     "size": 0,
     "type": "folder",

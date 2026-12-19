@@ -10,19 +10,19 @@ export default function Projects() {
 
   return (
     <PortfolioWindow
-      name="Projects"
+      name="projects"
       state={ProjectsExpand}
       setState={setProjectsExpand}
-      icon="Projects"
+      icon="projects"
       width={700}
       height={490}
       statusLeft={`${projects.length} project(s)`}
-      statusRight="256 KB"
+      statusRight="256 kb"
     >
       <div className="app_intro">
-        <h2 className="app_title">Projects</h2>
+        <h2 className="app_title">projects</h2>
         <p className="app_subtitle">
-          Things I built because I wanted them to exist. Open one to see the details.
+          things i built because i wanted them to exist. open one to see the details.
         </p>
       </div>
 
@@ -35,7 +35,7 @@ export default function Projects() {
               {project.tech.map(tag => <span className="tag" key={tag}>{tag}</span>)}
             </div>
             <div className="project_actions">
-              <button className="win_btn" onClick={() => openProject(project.id)}>Open project</button>
+              <button className="win_btn" onClick={() => openProject(project.id)}>open project</button>
               {project.links.slice(0, 2).map(link => (
                 <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a>
               ))}

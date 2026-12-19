@@ -36,23 +36,23 @@ export default function RecycleBin() {
 
   return (
     <PortfolioWindow
-      name="Recycle Bin"
+      name="recycle bin"
       state={BinExpand}
       setState={setBinExpand}
-      icon="Recycle Bin"
+      icon="recycle bin"
       windowRef={BinRef}
       width={560}
       height={440}
       statusLeft={`${binIcons.length} object(s)`}
-      statusRight={binIcons.length ? 'Restore or let it go' : 'Empty'}
+      statusRight={binIcons.length ? 'restore or let it go' : 'empty'}
     >
       <div className="app_intro">
-        <h2 className="app_title">Recycle Bin</h2>
-        <p className="app_subtitle">Where deleted icons go to think about what they did.</p>
+        <h2 className="app_title">recycle bin</h2>
+        <p className="app_subtitle">where deleted icons go to think about what they did.</p>
       </div>
 
       {binIcons.length === 0 ? (
-        <p className="bin_empty">The bin is empty. Either I'm tidy or I haven't deleted anything yet.</p>
+        <p className="bin_empty">the bin is empty. either i'm tidy or i haven't deleted anything yet.</p>
       ) : (
         <>
           <div className="bin_list">
@@ -61,20 +61,20 @@ export default function RecycleBin() {
                 <img src={imageMapping(icon.pic)} alt="" />
                 <span className="bin_item_name">{icon.name}</span>
                 <div className="bin_item_actions">
-                  <button onClick={() => restore(icon.name)}>Restore</button>
-                  <button onClick={() => deleteForever(icon.name)}>Delete</button>
+                  <button onClick={() => restore(icon.name)}>restore</button>
+                  <button onClick={() => deleteForever(icon.name)}>delete</button>
                 </div>
               </div>
             ))}
           </div>
-          <button className="bin_empty_btn" onClick={emptyBin}>Empty Recycle Bin</button>
+          <button className="bin_empty_btn" onClick={emptyBin}>empty recycle bin</button>
         </>
       )}
 
-      <h3 className="section_title">Things I abandoned</h3>
+      <h3 className="section_title">things i abandoned</h3>
       <p className="bin_note">
-        Nothing filed here yet. I only archive things once I'm sure they're done, and I
-        haven't handed this computer any of them. When I do, they'll show up here with the
+        nothing filed here yet. i only archive things once i'm sure they're done, and i
+        haven't handed this computer any of them. when i do, they'll show up here with the
         lesson attached - no invented failures, no sad quotes.
       </p>
     </PortfolioWindow>

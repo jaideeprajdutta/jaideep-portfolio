@@ -3,42 +3,42 @@ import UseContext from '../Context';
 import PortfolioWindow from '../components/PortfolioWindow';
 
 const HELP_LINES = [
-  'Available commands:',
+  'available commands:',
   '  help ......... show this list',
-  '  about ........ open My Story',
-  '  story ........ open My Story',
-  '  experience ... open Experience',
-  '  projects ..... open Projects',
-  '  growth ....... open Growth & GTM',
-  '  education .... open Education',
-  '  resume ....... open Resume',
-  '  contact ...... open Mail',
-  '  github ....... open GitHub',
+  '  about ........ open my story',
+  '  story ........ open my story',
+  '  experience ... open experience',
+  '  projects ..... open projects',
+  '  growth ....... open growth & gtm',
+  '  education .... open education',
+  '  resume ....... open resume',
+  '  contact ...... open mail',
+  '  github ....... open github',
   '  dir .......... list the desktop',
   '  win .......... version info',
   '  clear ........ clear the screen',
 ];
 
 const NAV = {
-  about: 'My Story',
-  story: 'My Story',
-  experience: 'Experience',
-  projects: 'Projects',
-  growth: 'Growth & GTM',
-  education: 'Education',
-  resume: 'Resume',
-  contact: 'Mail',
-  github: 'GitHub',
+  about: 'my story',
+  story: 'my story',
+  experience: 'experience',
+  projects: 'projects',
+  growth: 'growth & gtm',
+  education: 'education',
+  resume: 'resume',
+  contact: 'mail',
+  github: 'github',
 };
 
 export default function CommandPrompt() {
   const { CommandPromptExpand, setCommandPromptExpand, handleShow, desktopIcon } = useContext(UseContext);
 
   const [lines, setLines] = useState([
-    { type: 'out', text: 'Microsoft(R) Windows 95' },
-    { type: 'out', text: '   (C)Copyright Jai Edition 1995-2026.' },
+    { type: 'out', text: 'microsoft(r) windows 95' },
+    { type: 'out', text: '   (c)copyright jai edition 1995-2026.' },
     { type: 'out', text: '' },
-    { type: 'out', text: 'Type "help" to see what this thing can do.' },
+    { type: 'out', text: 'type "help" to see what this thing can do.' },
   ]);
   const [value, setValue] = useState('');
   const [history, setHistory] = useState([]);
@@ -81,38 +81,38 @@ export default function CommandPrompt() {
         break;
 
       case 'dir':
-        print(' Directory of C:\\Desktop', '');
+        print(' directory of c:\\desktop', '');
         print(...desktopIcon
           .filter(icon => icon.folderId === 'Desktop')
           .map(icon => `${icon.name.padEnd(22)} ${icon.type}`));
         break;
 
       case 'win':
-        print('Windows 95', 'Jai Edition - it is a vibe, not a version.');
+        print('windows 95', 'jai edition - it is a vibe, not a version.');
         break;
 
       case 'hello':
-        print('Hello from 1995. Mind the modem.');
+        print('hello from 1995. mind the modem.');
         break;
 
       case 'coffee':
-        print('Coffee.exe not found. Try again after graduation.');
+        print('coffee.exe not found. try again after graduation.');
         break;
 
       case 'clippy':
-        print("He didn't make the move to this machine. You're welcome.");
+        print("he didn't make the move to this machine. you're welcome.");
         break;
 
       case 'sudo':
-        print('You are already the admin of this computer. With great power, etc.');
+        print('you are already the admin of this computer. with great power, etc.');
         break;
 
       case 'rm -rf /':
-        print('Nice try. This computer is a portfolio, not a dare.');
+        print('nice try. this computer is a portfolio, not a dare.');
         break;
 
       default:
-        print(`Bad command or file name: ${raw}`);
+        print(`bad command or file name: ${raw}`);
     }
   };
 
@@ -147,25 +147,25 @@ export default function CommandPrompt() {
 
   return (
     <PortfolioWindow
-      name="Command Prompt"
+      name="command prompt"
       state={CommandPromptExpand}
       setState={setCommandPromptExpand}
-      icon="Command Prompt"
+      icon="command prompt"
       width={620}
       height={420}
       bare
-      statusLeft="MS-DOS Prompt"
-      statusRight="C:\\JAI"
+      statusLeft="ms-dos prompt"
+      statusRight="c:\\jai"
     >
       <div className="terminal" onClick={() => inputRef.current?.focus()}>
         <div className="terminal_scroll">
           {lines.map((line, index) => (
             <div key={index} className={`terminal_line ${line.type === 'in' ? 'terminal_in' : ''}`}>
-              {line.type === 'in' ? <><span className="terminal_prompt">C:\JAI&gt;</span> {line.text}</> : line.text || '\u00a0'}
+              {line.type === 'in' ? <><span className="terminal_prompt">c:\jai&gt;</span> {line.text}</> : line.text || '\u00a0'}
             </div>
           ))}
           <div className="terminal_input_line">
-            <span className="terminal_prompt">C:\JAI&gt;</span>
+            <span className="terminal_prompt">c:\jai&gt;</span>
             <input
               ref={inputRef}
               value={value}

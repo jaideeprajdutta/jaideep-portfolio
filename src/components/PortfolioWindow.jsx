@@ -18,7 +18,7 @@ export default function PortfolioWindow({
   height = 460,
   statusLeft = '',
   statusRight = '',
-  menuItems = ['File', 'Edit', 'View', 'Help'],
+  menuItems = ['file', 'edit', 'view', 'help'],
   bare = false,
   windowRef = null,
   onWindowDragStart,
@@ -108,7 +108,7 @@ export default function PortfolioWindow({
             <div
               role="button"
               tabIndex={0}
-              aria-label="Minimise window"
+              aria-label="minimise window"
               onClick={!isTouchDevice ? minimize : undefined}
               onTouchEnd={isTouchDevice ? minimize : undefined}
               onTouchStart={(e) => e.stopPropagation()}
@@ -119,7 +119,7 @@ export default function PortfolioWindow({
             <div
               role="button"
               tabIndex={0}
-              aria-label={state.expand ? 'Restore window' : 'Maximise window'}
+              aria-label={state.expand ? 'restore window' : 'maximise window'}
               onClick={!isTouchDevice ? toggleExpand : undefined}
               onTouchEnd={isTouchDevice ? (e) => { e.stopPropagation(); toggleExpand(); } : undefined}
               onTouchStart={(e) => e.stopPropagation()}
@@ -131,7 +131,7 @@ export default function PortfolioWindow({
             <div
               role="button"
               tabIndex={0}
-              aria-label="Close window"
+              aria-label="close window"
               onTouchStart={(e) => e.stopPropagation()}
             >
               <p className='x'

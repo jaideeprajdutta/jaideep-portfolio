@@ -17,13 +17,13 @@ import '../css/OpenProject.css';
 const HOME_URL = 'https://www.google.com/search?igu=1';
 
 const savedSites = [
-  { name: 'GrowthOS', url: 'https://growthos-woad.vercel.app' },
-  { name: 'Indenture', url: 'https://indenture-snowy.vercel.app' },
-  { name: 'GitHub', url: 'https://github.com/jaideeprajdutta' },
-  { name: 'PeerMart', url: 'https://github.com/jaideeprajdutta/Peer-Mart' },
-  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/jaideep-raj-dutta-seelam-2907a7289' },
-  { name: 'X', url: 'https://x.com/jaideeprajdutta' },
-  { name: 'Google', url: HOME_URL },
+  { name: 'growthos', url: 'https://growthos-woad.vercel.app' },
+  { name: 'indenture', url: 'https://indenture-snowy.vercel.app' },
+  { name: 'github', url: 'https://github.com/jaideeprajdutta' },
+  { name: 'peermart', url: 'https://github.com/jaideeprajdutta/Peer-Mart' },
+  { name: 'linkedin', url: 'https://www.linkedin.com/in/jaideep-raj-dutta-seelam-2907a7289' },
+  { name: 'x', url: 'https://x.com/jaideeprajdutta' },
+  { name: 'google', url: HOME_URL },
 ];
 
 function InternetExplorer() {
@@ -75,12 +75,11 @@ function InternetExplorer() {
   }
 
   function siteName() {
-    if (url.includes('google.com/search')) return 'Google';
+    if (url.includes('google.com/search')) return 'google';
     try {
-      const host = new URL(url).hostname.replace('www.', '');
-      return host.charAt(0).toUpperCase() + host.slice(1);
+      return new URL(url).hostname.replace('www.', '');
     } catch {
-      return 'Internet Explorer';
+      return 'internet explorer';
     }
   }
 
@@ -204,37 +203,37 @@ function InternetExplorer() {
         </div>
 
         <div className="file_edit_container">
-          <p>File<span style={{ left: '-23px' }}>_</span></p>
-          <p>Edit<span style={{ left: '-24px' }}>_</span></p>
-          <p>View<span style={{ left: '-32px' }}>_</span></p>
-          <p>Help<span style={{ left: '-30px' }}>_</span></p>
+          <p>file<span style={{ left: '-23px' }}>_</span></p>
+          <p>edit<span style={{ left: '-24px' }}>_</span></p>
+          <p>view<span style={{ left: '-32px' }}>_</span></p>
+          <p>help<span style={{ left: '-30px' }}>_</span></p>
         </div>
 
         <div className="address_container_btn">
           <div className="btn_addy" onClick={handleBackTrack}>
             <img src={left} alt="" />
-            <p>Back</p>
+            <p>back</p>
           </div>
           <div className="btn_addy" onClick={handleForwardTrack}>
             <img src={right} alt="" style={{ marginRight: '1px' }} />
-            <p style={{ right: '1px' }}>Forward</p>
+            <p style={{ right: '1px' }}>forward</p>
           </div>
           <div className="btn_addy" onClick={handleStop}>
             <img src={stop} alt="" style={{ top: '-1px' }} />
-            <p>Stop</p>
+            <p>stop</p>
           </div>
           <div className="btn_addy" onClick={handleRefresh}>
             <img src={refresh} alt="" style={{ top: '-1px', width: '18px' }} />
-            <p>Refresh</p>
+            <p>refresh</p>
           </div>
           <div className="btn_addy" onClick={handleHome}>
             <img src={home} alt="" style={{ top: '-1px' }} />
-            <p>Home</p>
+            <p>home</p>
           </div>
         </div>
 
         <div className="address_container">
-          <p className='address'>Address:</p>
+          <p className='address'>address:</p>
           <form className="address_box"
             onSubmit={(e) => { e.preventDefault(); navigate(address); }}
           >
@@ -245,7 +244,7 @@ function InternetExplorer() {
               aria-label="Address"
               spellCheck={false}
             />
-            <button type="submit">Go</button>
+            <button type="submit">go</button>
             <div onClick={() => setExpandAddy(prev => !prev)}>
               <img src={downArrow} alt="" />
             </div>
@@ -260,7 +259,7 @@ function InternetExplorer() {
                   }}
                 >
                   <p>{site.name}</p>
-                  <span>{site.url}</span>
+                  <span>{site.url.replace('https://', '').toLowerCase()}</span>
                 </div>
               ))}
             </div>
@@ -284,10 +283,10 @@ function InternetExplorer() {
 
         <div className='ifram_text_container'>
           <p>
-            If page does not load, please click{' '}
+            if the page does not load, please click{' '}
             <a href={url} target="_blank" rel="noopener noreferrer">here</a> to view directly.
             {' '}or{' '}
-            <a href={url} target="_blank" rel="noopener noreferrer">Open in New Tab</a>.
+            <a href={url} target="_blank" rel="noopener noreferrer">open in new tab</a>.
           </p>
         </div>
       </motion.div>

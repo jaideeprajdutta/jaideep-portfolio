@@ -2,9 +2,9 @@ import PortfolioWindow from '../components/PortfolioWindow';
 import { documents } from '../content/documents';
 
 const statusFor = (kind) => {
-  if (kind === 'image') return { left: '1 photo(s)', right: '640 KB' };
-  if (kind === 'project') return { left: '1 project(s)', right: '256 KB' };
-  return { left: '1 file(s)', right: '4 KB' };
+  if (kind === 'image') return { left: '1 photo(s)', right: '640 kb' };
+  if (kind === 'project') return { left: '1 project(s)', right: '256 kb' };
+  return { left: '1 file(s)', right: '4 kb' };
 };
 
 export default function DocWindow({ doc, setDocState }) {

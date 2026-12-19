@@ -806,7 +806,6 @@
 
 .notepad_group h4 {
     font-size: 11px;
-    text-transform: uppercase;
     letter-spacing: .5px;
     color: #000080;
     margin: 6px 2px 2px;
@@ -1113,6 +1112,38 @@
 .detail_heading {
     font-size: 14px;
     margin: 8px 0 2px;
+}
+
+.role_timeline {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 4px 0 8px;
+}
+
+.role_step {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.role_title {
+    background: #000080;
+    color: #ffffff;
+    font-size: 12px;
+    padding: 1px 7px;
+}
+
+.role_when {
+    font-size: 11px;
+    color: #333333;
+}
+
+.role_arrow {
+    color: #000080;
+    font-weight: bold;
+    margin-left: 2px;
 }
 
 /* ---------- My Story extras ---------- */

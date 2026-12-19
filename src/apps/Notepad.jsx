@@ -12,10 +12,10 @@ export default function Notepad() {
 
   return (
     <PortfolioWindow
-      name="Notepad"
+      name="notepad"
       state={NotepadExpand}
       setState={setNotepadExpand}
-      icon="Notepad"
+      icon="notepad"
       width={720}
       height={480}
       bare
@@ -23,7 +23,7 @@ export default function Notepad() {
       statusRight={active ? active.title : ''}
     >
       <div className="notepad_layout">
-        <aside className="notepad_sidebar" aria-label="Notes">
+        <aside className="notepad_sidebar" aria-label="notes">
           {categories.map(category => (
             <div className="notepad_group" key={category}>
               <h4>{category}</h4>
@@ -48,7 +48,7 @@ export default function Notepad() {
               <p>{active.body}</p>
             </article>
           ) : (
-            <p className="explorer_empty">No notes yet.</p>
+            <p className="explorer_empty">no notes yet.</p>
           )}
         </div>
       </div>

@@ -2,16 +2,22 @@ import { useContext } from 'react';
 import UseContext from '../Context';
 import PortfolioWindow from '../components/PortfolioWindow';
 
-const skills = [
-  'Python', 'JavaScript', 'C++', 'React', 'Node.js', 'SQL',
-  'MongoDB', 'Kali Linux', 'Nmap', 'Git', 'Linux', 'Bash',
+const workAcross = [
+  'product thinking and building.',
+  'growth and gtm.',
+  'research and problem-solving.',
+  'project and operations coordination.',
+  'stakeholder communication.',
+  'process improvement and documentation.',
+  'cybersecurity fundamentals.',
+  'applied ai and llm-based applications.',
 ];
 
-const outside = [
-  { role: 'Vice President, Film Club (Chhaaya)', body: 'Led a 40+ member team, coordinated short film productions and ran events.' },
-  { role: 'Secretary, Engineers Without Borders CBIT', body: 'Organized technical and community events and coordinated volunteers.' },
-  { role: 'Social Service Volunteer, NSS CBIT & Chaitanya Spandana', body: 'Fundraising drives and outreach around education, health and community work.' },
-  { role: 'Head Boy, Vignana Jyothi Public School', body: 'Represented 600+ students, ran assemblies, and handled the chaos that comes with it.' },
+const tools = [
+  'figma, notion, linear, airtable.',
+  'google workspace, slack and excel.',
+  'python, sql, javascript and git.',
+  'llms, rag and applied ai tools.',
 ];
 
 export default function Education() {
@@ -19,48 +25,52 @@ export default function Education() {
 
   return (
     <PortfolioWindow
-      name="Education"
+      name="education"
       state={EducationExpand}
       setState={setEducationExpand}
-      icon="Education"
-      width={620}
-      height={440}
+      icon="education"
+      width={640}
+      height={480}
       statusLeft="1 degree(s)"
-      statusRight="32 KB"
+      statusRight="cbit"
     >
       <div className="app_intro">
-        <h2 className="app_title">Education</h2>
+        <h2 className="app_title">education</h2>
         <p className="app_subtitle">
-          Where the scattered tinkering turned into actual fundamentals.
+          where the scattered tinkering turned into actual fundamentals.
         </p>
       </div>
 
       <article className="education_card">
-        <h3>Chaitanya Bharathi Institute of Technology (CBIT)</h3>
-        <p className="job_role">Hyderabad, Telangana</p>
-        <p className="degree_line">B.E. Computer Science · expected 2027</p>
+        <h3>chaitanya bharathi institute of technology (cbit)</h3>
+        <p className="job_role">hyderabad, india</p>
+        <p className="degree_line">bachelor of engineering in computer science · 2023-2027</p>
         <p>
-          Data structures, operating systems, DBMS, software engineering - the usual
-          gauntlet. I leaned hard into the security side of things because breaking
-          software on purpose is the fastest way to understand how it works.
+          my academic focus includes cybersecurity, blockchain and iot - with cybersecurity
+          as the main one.
+        </p>
+        <p>
+          i studied cybersecurity in depth during roughly my second and third years: web
+          security, security fundamentals and secure application development. i also did
+          ctfs and practical security exercises, which is where most of it actually clicked.
+        </p>
+        <p>
+          these days i apply that thinking while developing my own applications - including
+          testing for issues like sql injection instead of assuming it's fine because it compiles.
         </p>
       </article>
 
-      <h3 className="section_title">Things I've picked up</h3>
-      <div className="tag_row">
-        {skills.map(skill => <span className="tag" key={skill}>{skill}</span>)}
-      </div>
-
-      <h3 className="section_title">Outside the classroom</h3>
+      <h3 className="section_title">things i work across</h3>
       <ul className="app_list">
-        {outside.map(item => (
-          <li key={item.role}>
-            <strong>{item.role}</strong> - {item.body}
-          </li>
-        ))}
+        {workAcross.map(item => <li key={item}>{item}</li>)}
       </ul>
 
-      <p className="app_signoff">Still a student. Still taking notes.</p>
+      <h3 className="section_title">tools and technologies</h3>
+      <ul className="app_list">
+        {tools.map(item => <li key={item}>{item}</li>)}
+      </ul>
+
+      <p className="app_signoff">still a student. still taking notes.</p>
     </PortfolioWindow>
   );
 }

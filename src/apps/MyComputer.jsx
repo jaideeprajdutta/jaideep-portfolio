@@ -21,7 +21,7 @@ export default function MyComputer() {
 
   const currentFolder = findFolder(path);
   const items = currentFolder.children || [];
-  const location = ['My Computer', ...path].join('/');
+  const location = ['my computer', ...path].join('/');
 
   function openItem(item) {
     if (item.type === 'folder') {
@@ -55,7 +55,7 @@ export default function MyComputer() {
 
   return (
     <PortfolioWindow
-      name="My Computer"
+      name="my computer"
       state={MyComputerExpand}
       setState={setMyComputerExpand}
       icon="My Computer"
@@ -71,8 +71,8 @@ export default function MyComputer() {
             <div className="selected_icon">
               <ul>
                 <li onClick={() => { setPath([]); setPopUpFolder(false); }}>
-                  <img src={imageMapping('My Computer')} alt="" style={{ marginLeft: '0.2rem' }} />
-                  <span>My Computer</span>
+                  <img src={imageMapping('my computer')} alt="" style={{ marginLeft: '0.2rem' }} />
+                  <span>my computer</span>
                 </li>
                 {rootFolder.children.filter(child => child.type === 'folder').map(folder => (
                   <li key={folder.name} onClick={() => { setPath([folder.name]); setPopUpFolder(false); }}>
@@ -87,7 +87,7 @@ export default function MyComputer() {
 
         <div className="drive_link">
           <div className='folder_select_left_container'>
-            <img src={path.length === 0 ? imageMapping('My Computer') : imageMapping(currentFolder.icon)} alt="" />
+            <img src={path.length === 0 ? imageMapping('my computer') : imageMapping(currentFolder.icon)} alt="" />
             <p>{location}</p>
           </div>
           <div className="folder_select_btn" onClick={() => setPopUpFolder(prev => !prev)}>
@@ -98,7 +98,7 @@ export default function MyComputer() {
         <div className="undo_btn"
           role="button"
           tabIndex={0}
-          aria-label="Go up one folder"
+          aria-label="go up one folder"
           onClick={() => { setPath(prev => prev.slice(0, -1)); setSelected(null); }}
           onKeyDown={(e) => {
             if (e.key === 'Enter') { setPath(prev => prev.slice(0, -1)); setSelected(null); }
@@ -131,7 +131,7 @@ export default function MyComputer() {
               </div>
             ))}
             {items.length === 0 && (
-              <p className="explorer_empty">This folder is empty.</p>
+              <p className="explorer_empty">this folder is empty.</p>
             )}
           </div>
         </div>

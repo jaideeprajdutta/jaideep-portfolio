@@ -8,19 +8,19 @@ export default function Growth() {
 
   return (
     <PortfolioWindow
-      name="Growth & GTM"
+      name="growth & gtm"
       state={GrowthExpand}
       setState={setGrowthExpand}
-      icon="Growth & GTM"
+      icon="growth & gtm"
       width={660}
       height={470}
       statusLeft={`${growthStops.length} stop(s)`}
-      statusRight="96 KB"
+      statusRight="96 kb"
     >
       <div className="app_intro">
-        <h2 className="app_title">Growth & GTM</h2>
+        <h2 className="app_title">growth & gtm</h2>
         <p className="app_subtitle">
-          I got into marketing by accident and stayed for the puzzles.
+          i got into marketing by accident and stayed for the puzzles.
         </p>
       </div>
 
@@ -39,7 +39,7 @@ export default function Growth() {
         </section>
       ))}
 
-      <p className="app_signoff">Still figuring it out, one experiment at a time.</p>
+      <p className="app_signoff">still figuring it out, one experiment at a time.</p>
     </PortfolioWindow>
   );
 }

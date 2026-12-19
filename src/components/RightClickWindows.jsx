@@ -41,7 +41,7 @@ function RightClickWindows() {
 
   function handleDeleteIcon() { // move an icon into the recycle bin
     const name = iconBeingRightClicked.name;
-    if (!name || name === 'Recycle Bin') return;
+    if (!name || name === 'recycle bin') return;
 
     const droppedIcon = desktopIcon.find(icon => icon.name === name);
     if (!droppedIcon) return;
@@ -84,48 +84,48 @@ function RightClickWindows() {
             <div className="sort_expand"
               style={{ right: screenWidth - rightClickPosition.x < 280 ? '136px' : '-136px' }}
             >
-              <p onClick={() => arrangeIcons('name')}>Name</p>
-              <p onClick={() => arrangeIcons('type')}>Type</p>
+              <p onClick={() => arrangeIcons('name')}>name</p>
+              <p onClick={() => arrangeIcons('type')}>type</p>
             </div>
           )}
 
           <p onClick={() => setSortExpand(prev => !prev)}>
-            Arrange by
+            arrange by
             <span><BsFillCaretRightFill /></span>
           </p>
-          <p className="menu_disabled">Paste</p>
-          <p className="menu_disabled">Paste Shortcut</p>
+          <p className="menu_disabled">paste</p>
+          <p className="menu_disabled">paste shortcut</p>
           <h5></h5>
-          <p onClick={refreshed}>Refresh</p>
+          <p onClick={refreshed}>refresh</p>
           <h5></h5>
           <p onClick={() => {
-            handleShow('My Story');
+            handleShow('my story');
             setRightClickDefault(false);
           }}>
-            About Jai
+            about jai
           </p>
           <h5></h5>
           <p onClick={() => {
-            if (window.confirm('Reset the desktop to its original icons?')) resetDesktop();
+            if (window.confirm('reset the desktop to its original icons?')) resetDesktop();
             setRightClickDefault(false);
           }}>
-            Reset desktop
+            reset desktop
           </p>
         </div>
       )}
 
       {(rightClickDefault && rightClickIcon) && (
         <div className='window_rightclick_container' style={{ ...menuStyle, height: '212px', width: '128px' }}>
-          <p onClick={openIcon}>Open</p>
-          <p className="menu_disabled">Edit</p>
+          <p onClick={openIcon}>open</p>
+          <p className="menu_disabled">edit</p>
           <h5></h5>
           <p className="menu_disabled">
-            Send To
+            send to
             <span><BsFillCaretRightFill /></span>
           </p>
           <h5></h5>
-          <p className="menu_disabled">Cut</p>
-          <p className="menu_disabled">Copy</p>
+          <p className="menu_disabled">cut</p>
+          <p className="menu_disabled">copy</p>
           <h5></h5>
           <p onClick={() => {
             handleDeleteIcon();
@@ -133,11 +133,11 @@ function RightClickWindows() {
             setRightClickIcon(false);
             setRightClickDefault(false);
           }}>
-            Delete
+            delete
           </p>
-          <p className="menu_disabled">Rename</p>
+          <p className="menu_disabled">rename</p>
           <h5></h5>
-          <p className="menu_disabled">Properties</p>
+          <p className="menu_disabled">properties</p>
         </div>
       )}
     </>

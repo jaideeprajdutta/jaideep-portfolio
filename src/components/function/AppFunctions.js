@@ -46,59 +46,58 @@ export function StyleHide(index, tap, ObjectState) {
 
 // Mapping image function
 export function imageMapping (name, type) {
-  switch(name) {
-    case 'My Story':
-    case 'About':
+  switch(String(name).toLowerCase()) {
+
+    case 'my story':
+    case 'about':
       return MyStory;
 
-    case 'Experience':
+    case 'experience':
       return Experience;
 
-    case 'Projects':
-    case 'Project':
+    case 'projects':
+    case 'project':
       return Projects;
 
-    case 'Growth & GTM':
+    case 'growth & gtm':
       return Growth;
 
-    case 'Education':
+    case 'education':
       return Education;
 
-    case 'Resume':
+    case 'resume':
       return Resume;
 
-    case 'Contact':
-    case 'Mail':
+    case 'contact':
+    case 'mail':
       return Contact;
 
-    case 'GitHub':
-    case 'Github':
+    case 'github':
       return Github;
 
-    case 'MyComputer':
-    case 'My Computer':
+    case 'my computer':
       return pc;
 
-    case 'Internet Explorer':
-    case 'Internet':
-    case 'IE':
+    case 'internet explorer':
+    case 'internet':
+    case 'ie':
       return ie;
 
-    case 'Notepad':
+    case 'notepad':
       return notepad;
 
-    case 'Command Prompt':
+    case 'command prompt':
       return cmd;
 
-    case 'Photo':
+    case 'photo':
       return jpeg;
 
     case 'file':
+    case 'readme':
       return file4;
 
     case 'bin':
-    case 'Recycle Bin':
-    case 'RecycleBin':
+    case 'recycle bin':
     case 'recyclebin':
       return binEmp;
 
