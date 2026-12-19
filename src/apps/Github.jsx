@@ -8,7 +8,8 @@ const repos = [
   { name: 'Scout-Tool', desc: 'passive recon + basic takeover checks cli tool.', lang: 'python' },
   { name: 'AI-Based-Junior-SOCAnalyst', desc: 'local network monitoring and ai-assisted alert triage.', lang: 'python' },
   { name: 'Bharat-Pro', desc: 'service discovery with semantic search and voice interactions.', lang: 'javascript' },
-  { name: 'Peer-Mart', desc: 'a peer-to-peer exchange platform for educational institutions.', lang: 'javascript' },
+  { name: 'Peer-Mart', desc: 'a peer-to-peer exchange platform for educational institutions - real-time chat, negotiation and multi-item trading.', lang: 'javascript' },
+  { name: 'HomeWorth-AI', desc: 'an ai real estate price predictor for california housing.', lang: 'python' },
   { name: 'ImpactOps', desc: 'ai-powered backlog prioritization tying support tickets to stripe mrr.', lang: 'python' },
   { name: 'Agent-Foundry', desc: 'intelligent systems with llms, rag, agentic workflows and mcp.', lang: 'jupyter notebook' },
 ];

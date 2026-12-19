@@ -113,6 +113,7 @@ export const projects = [
           'designed to make important campus updates easier to access in one place.',
           'built with a target audience of approximately 7,000 students.',
           "worked on notification flows and the platform's delivery experience.",
+          'beautifulsoup scraping with file-based change detection, a flask api wired to smtp, and a react dashboard for filtering and search.',
         ],
       },
       {
