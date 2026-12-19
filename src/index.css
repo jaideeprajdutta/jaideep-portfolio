@@ -90,7 +90,7 @@ select {
 
 body {
     font-family: 'win95', sans-serif;
-  background: #098684;
+  background: #098684 url('./assets/95wallpaper.jpg');
   height: 100svh;
   background-size: cover;
   background-position: center;

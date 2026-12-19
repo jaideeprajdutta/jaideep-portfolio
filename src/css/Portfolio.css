@@ -397,6 +397,11 @@
     color: #333333;
 }
 
+/* keep desktop labels readable on top of the wallpaper */
+.drag_drop .icon p {
+    text-shadow: 1px 1px 1px #000000, 0 0 3px #000000;
+}
+
 /* ---------- start menu rebuilt as a simple app list ---------- */
 
 .footer .start_popup {
