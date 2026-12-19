@@ -14,10 +14,10 @@ export default function Experience() {
       state={ExperienceExpand}
       setState={setExperienceExpand}
       icon="experience"
-      width={680}
-      height={500}
+      width={700}
+      height={510}
       statusLeft={`${jobs.length} job(s)`}
-      statusRight={job.company}
+      statusRight={job.current ? 'current' : job.company}
     >
       <div className="app_intro">
         <h2 className="app_title">experience</h2>
@@ -43,31 +43,46 @@ export default function Experience() {
       <article className="job_detail">
         <div className="job_head">
           <h3>{job.company}</h3>
-          {job.when && <span className="job_when">{job.when}</span>}
+          <div className="job_head_meta">
+            {job.when && <span className="job_when">{job.when}</span>}
+            {job.current && <span className="current_badge">current</span>}
+          </div>
         </div>
 
-        {job.roles ? (
-          <div className="role_timeline">
-            {job.roles.map((role, index) => (
-              <span key={`${role.title}-${index}`} className="role_step">
-                <span className="role_title">{role.title}</span>
-                {role.when && <span className="role_when">{role.when}</span>}
-                {index < job.roles.length - 1 && <span className="role_arrow">→</span>}
-              </span>
-            ))}
-          </div>
-        ) : (
-          <p className="job_role">{job.role}{job.where ? ` · ${job.where}` : ''}</p>
-        )}
-
-        {job.roles && job.where && <p className="job_role">{job.where}</p>}
+        <p className="job_role">
+          {job.role || job.roles?.[job.roles.length - 1]?.title}
+          {job.where ? ` · ${job.where}` : ''}
+        </p>
 
         {job.context && <p>{job.context}</p>}
 
-        <h4 className="detail_heading">what i did</h4>
-        <ul className="app_list">
-          {job.contributions.map(point => <li key={point}>{point}</li>)}
-        </ul>
+        {job.roles && (
+          <div className="role_list">
+            {job.roles.map((role) => (
+              <section className="role_block" key={role.title}>
+                <div className="role_head">
+                  <span className="role_title">{role.title}</span>
+                  {role.when && <span className="role_when">{role.when}</span>}
+                </div>
+                {role.points?.length > 0 && (
+                  <ul className="app_list">
+                    {role.points.map(point => <li key={point}>{point}</li>)}
+                  </ul>
+                )}
+              </section>
+            ))}
+            {job.gapNote && <p className="role_note">{job.gapNote}</p>}
+          </div>
+        )}
+
+        {job.contributions?.length > 0 && (
+          <>
+            <h4 className="detail_heading">what i did</h4>
+            <ul className="app_list">
+              {job.contributions.map(point => <li key={point}>{point}</li>)}
+            </ul>
+          </>
+        )}
 
         {job.around && <p>{job.around}</p>}
 
@@ -83,8 +98,6 @@ export default function Experience() {
             {job.imageCaption && <figcaption>{job.imageCaption}</figcaption>}
           </figure>
         )}
-
-        {job.lesson && <p className="job_note">{job.lesson}</p>}
       </article>
     </PortfolioWindow>
   );

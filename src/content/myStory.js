@@ -36,8 +36,8 @@ export const storyLinks = [
 export const timeline = [
   { when: 'around 15', title: 'first websites', body: 'wix, webflow, amazon affiliate pages, high-ticket sales experiments, and about $200 of clickbank commissions.' },
   { when: '2023', title: 'cbit, hyderabad', body: 'started computer science at chaitanya bharathi institute of technology. expected graduation 2027.' },
-  { when: '2025', title: 'celume studios', body: 'product-side internship at an ar/vr studio - wireframes, a figma component library, feedback into dev tasks, and an early client.' },
-  { when: 'jul - aug 2025', title: 'oasis infobyte', body: 'cybersecurity analyst intern - vulnerability analysis and security reports people could actually read.' },
+  { when: 'june - september 2025', title: 'celume studios', body: 'product strategy & design intern at an ar/vr studio - ux/ui work, a figma component library, feedback into dev tasks, and an early client.' },
+  { when: 'june - august 2025', title: 'oasis infobyte', body: 'technical product intern - security & infrastructure: vulnerability analysis, threat modelling and security reports people could actually read.' },
   { when: '2025 - 2026', title: 'the build years', body: 'scout, cbit updates, peermart, homeworth ai - and the growth experiments running alongside them.' },
   { when: '2026', title: 'growthos & indenture', body: 'two bigger swings: a growth operations platform and a private-credit workflow app.' },
   { when: 'now', title: 'exploring', body: 'ai agents, security research, and the product/growth overlap. still taking notes.' },
