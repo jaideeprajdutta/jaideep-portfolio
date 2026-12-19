@@ -1,3 +1,4 @@
+import batman from '../assets/wallpapers/pixel-batman-over-gotham.webp';
 import gotham from '../assets/wallpapers/gotham-dusk.svg';
 import manor from '../assets/wallpapers/wayne-manor.svg';
 import cave from '../assets/wallpapers/bat-cave.svg';
@@ -5,10 +6,21 @@ import rain from '../assets/wallpapers/night-rain.svg';
 import win95 from '../assets/95wallpaper.jpg';
 import avatar from '../../Pixel Avatar Jai.png';
 
-export const STORAGE_WALLPAPER = 'jai_wallpaper_v1';
-export const DEFAULT_WALLPAPER = 'gotham';
+// v2 on purpose: the new default should win over any older saved preference,
+// while choices made from now on still persist.
+export const STORAGE_WALLPAPER = 'jai_wallpaper_v2';
+export const DEFAULT_WALLPAPER = 'batman';
 
 export const wallpapers = [
+  {
+    id: 'batman',
+    name: 'batman over gotham',
+    url: batman,
+    color: '#04121a',
+    size: 'cover',
+    position: 'center',
+    repeat: 'no-repeat',
+  },
   {
     id: 'gotham',
     name: 'gotham dusk',
