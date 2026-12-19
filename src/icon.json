@@ -1,0 +1,83 @@
+[
+  {
+    "name": "My Computer",
+    "pic": "My Computer",
+    "folderId": "Desktop",
+    "size": 64,
+    "type": "Drive",
+    "x": 1,
+    "y": 1
+  },
+  {
+    "name": "Internet Explorer",
+    "pic": "Internet Explorer",
+    "folderId": "Desktop",
+    "size": 512,
+    "type": ".exe",
+    "x": 1,
+    "y": 2
+  },
+  {
+    "name": "My Story",
+    "pic": "My Story",
+    "folderId": "Desktop",
+    "size": 64,
+    "type": ".exe",
+    "x": 1,
+    "y": 3
+  },
+  {
+    "name": "Experience",
+    "pic": "Experience",
+    "folderId": "Desktop",
+    "size": 128,
+    "type": ".exe",
+    "x": 1,
+    "y": 4
+  },
+  {
+    "name": "Projects",
+    "pic": "Projects",
+    "folderId": "Desktop",
+    "size": 256,
+    "type": ".exe",
+    "x": 1,
+    "y": 5
+  },
+  {
+    "name": "Growth & GTM",
+    "pic": "Growth & GTM",
+    "folderId": "Desktop",
+    "size": 96,
+    "type": ".exe",
+    "x": 2,
+    "y": 1
+  },
+  {
+    "name": "Notepad",
+    "pic": "Notepad",
+    "folderId": "Desktop",
+    "size": 32,
+    "type": ".exe",
+    "x": 2,
+    "y": 2
+  },
+  {
+    "name": "Mail",
+    "pic": "Mail",
+    "folderId": "Desktop",
+    "size": 16,
+    "type": ".exe",
+    "x": 2,
+    "y": 3
+  },
+  {
+    "name": "Recycle Bin",
+    "pic": "Recycle Bin",
+    "folderId": "Desktop",
+    "size": 0,
+    "type": "folder",
+    "x": 2,
+    "y": 4
+  }
+]

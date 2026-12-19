@@ -1,0 +1,1366 @@
+/* ============================================================
+   Portfolio app content - built on top of the reference Win95 shell
+   ============================================================ */
+
+.portfolio_window {
+    overflow: hidden;
+}
+
+.portfolio_window .portfolio_content {
+    position: relative;
+    width: calc(100% - 6px);
+    height: calc(100% - 82px);
+    margin: 2px auto 0;
+    padding: 10px 12px;
+    background: #ffffff;
+    border: 1px solid #000000;
+    border-right-color: #ffffff;
+    border-bottom-color: #ffffff;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    color: #111111;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+/* keep dragging possible on the title bar while content scrolls */
+.portfolio_window .folder_dragbar {
+    touch-action: none;
+}
+
+/* ---------- shared bits ---------- */
+
+.portfolio_content a {
+    color: #0000aa;
+    text-decoration: underline;
+}
+
+.portfolio_content a:visited {
+    color: #551a8b;
+}
+
+.app_title {
+    font-size: 22px;
+    line-height: 1.1;
+    margin-bottom: 4px;
+}
+
+.app_subtitle {
+    color: #333333;
+    margin-bottom: 10px;
+}
+
+.app_intro {
+    border-bottom: 2px groove #c0c0c0;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+}
+
+.app_signoff {
+    margin-top: 16px;
+    font-style: italic;
+    color: #444444;
+}
+
+.app_list {
+    padding-left: 18px;
+    list-style: square;
+    margin: 6px 0;
+}
+
+.app_list li {
+    margin-bottom: 4px;
+}
+
+.section_title {
+    margin: 14px 0 8px;
+    font-size: 16px;
+    border-bottom: 2px groove #c0c0c0;
+}
+
+/* ---------- my story ---------- */
+
+.chapter_index {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 8px;
+}
+
+.chapter_index button {
+    font-family: inherit;
+    font-size: 12px;
+    padding: 3px 7px;
+    cursor: pointer;
+    background: #c0c0c0;
+    border: 2px solid;
+    border-color: #ffffff #000000 #000000 #ffffff;
+    box-shadow: inset -1px -1px #808080, inset 1px 1px #dfdfdf;
+}
+
+.chapter_index button:active {
+    border-color: #000000 #ffffff #ffffff #000000;
+    box-shadow: inset 1px 1px #808080;
+}
+
+.story_chapter,
+.growth_stop {
+    margin-bottom: 16px;
+    scroll-margin-top: 4px;
+}
+
+.story_chapter h3,
+.growth_stop h3 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 16px;
+    margin-bottom: 4px;
+    border-bottom: 1px dotted #999999;
+    padding-bottom: 2px;
+}
+
+.story_chapter p,
+.growth_stop p {
+    margin-bottom: 4px;
+}
+
+.chapter_number {
+    display: inline-flex;
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    align-items: center;
+    justify-content: center;
+    background: #000080;
+    color: #ffffff;
+    font-size: 12px;
+}
+
+/* ---------- experience / education ---------- */
+
+.job_card,
+.project_card,
+.education_card {
+    background: #f4f4f4;
+    border: 1px solid #808080;
+    border-right-color: #ffffff;
+    border-bottom-color: #ffffff;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+}
+
+.job_head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.job_head h3 {
+    font-size: 16px;
+}
+
+.job_when {
+    font-size: 12px;
+    color: #000080;
+}
+
+.job_role {
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.job_note {
+    margin-top: 6px;
+    font-style: italic;
+    color: #333333;
+    border-left: 3px solid #000080;
+    padding-left: 8px;
+}
+
+.degree_line {
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+/* ---------- tags & links ---------- */
+
+.tag_row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 4px 0;
+}
+
+.tag {
+    font-size: 11px;
+    background: #dfdfdf;
+    border: 1px solid #808080;
+    border-right-color: #ffffff;
+    border-bottom-color: #ffffff;
+    padding: 0 5px;
+}
+
+.link_row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.link_row a {
+    font-size: 12px;
+    color: #000000 !important;
+    text-decoration: none;
+    background: #c0c0c0;
+    padding: 2px 10px;
+    border: 2px solid;
+    border-color: #ffffff #000000 #000000 #ffffff;
+    box-shadow: inset -1px -1px #808080, inset 1px 1px #dfdfdf;
+}
+
+.link_row a:active {
+    border-color: #000000 #ffffff #ffffff #000000;
+    box-shadow: inset 1px 1px #808080;
+}
+
+/* ---------- projects ---------- */
+
+.project_tagline {
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.project_body {
+    margin-bottom: 4px;
+}
+
+.mini_project {
+    border-top: 1px dotted #999999;
+    padding: 8px 0;
+}
+
+.mini_project h4 {
+    font-size: 14px;
+}
+
+.mini_project p {
+    margin: 2px 0 4px;
+}
+
+/* ---------- contact ---------- */
+
+.contact_layout {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.contact_avatar {
+    width: 96px;
+    height: 96px;
+    flex: 0 0 auto;
+    object-fit: cover;
+    image-rendering: pixelated;
+    background: #ffffff;
+    border: 2px solid;
+    border-color: #808080 #ffffff #ffffff #808080;
+    padding: 2px;
+}
+
+.contact_text p {
+    margin: 6px 0;
+}
+
+.contact_links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.contact_links a {
+    display: flex;
+    flex-direction: column;
+    padding: 6px 8px;
+    background: #f4f4f4;
+    border: 1px solid #808080;
+    border-right-color: #ffffff;
+    border-bottom-color: #ffffff;
+    text-decoration: none;
+    color: #111111 !important;
+}
+
+.contact_links a:hover {
+    background: #000080;
+    color: #ffffff !important;
+}
+
+.contact_label {
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.contact_value {
+    font-size: 12px;
+    word-break: break-word;
+}
+
+/* ---------- resume ---------- */
+
+.resume_list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.resume_card {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    background: #f4f4f4;
+    border: 1px solid #808080;
+    border-right-color: #ffffff;
+    border-bottom-color: #ffffff;
+    padding: 8px;
+}
+
+.resume_file_icon {
+    width: 42px;
+    height: 50px;
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    background: #ffffff;
+    border: 1px solid #000000;
+    box-shadow: 2px 2px 0 #808080;
+    color: #cc0000;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.resume_file_info h3 {
+    font-size: 15px;
+}
+
+.resume_file_info p {
+    font-size: 12px;
+}
+
+/* ---------- github ---------- */
+
+.repo_list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.repo_row {
+    display: block;
+    padding: 6px 8px;
+    text-decoration: none !important;
+    color: #111111 !important;
+    border: 1px solid transparent;
+}
+
+.repo_row:hover {
+    background: #000080;
+    color: #ffffff !important;
+}
+
+.repo_row:hover p {
+    color: #ffffff;
+}
+
+.repo_row:hover .tag {
+    color: #000000;
+}
+
+.repo_head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.repo_head h3 {
+    font-size: 14px;
+}
+
+.repo_row p {
+    font-size: 12px;
+    color: #333333;
+}
+
+/* ---------- start menu rebuilt as a simple app list ---------- */
+
+.footer .start_popup {
+    display: flex;
+    width: 205px;
+    padding: 2px 0;
+}
+
+.footer .start_popup .sidebar_popup {
+    width: 25px;
+    flex: 0 0 25px;
+    height: auto;
+}
+
+.footer .start_popup .sidebar_popup img {
+    height: 120px;
+    align-self: end;
+}
+
+.start_popup .start_menu_list {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 0;
+}
+
+.start_popup .start_menu_list .start_app {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 34px;
+    width: 100%;
+    padding: 0 8px;
+    cursor: default;
+}
+
+.start_popup .start_app img {
+    width: 22px;
+    height: 22px;
+}
+
+.start_popup .start_app span {
+    font-size: 13px;
+}
+
+/* greyed-out entries in the context menus */
+.window_rightclick_container p.menu_disabled {
+    color: #8a8989;
+}
+
+.window_rightclick_container p.menu_disabled:hover {
+    background: transparent;
+    color: #8a8989;
+}
+
+/* ============================================================
+   Mobile / touch accessibility
+   ============================================================ */
+
+@media screen and (max-width: 600px) {
+    .portfolio_window .portfolio_content {
+        height: calc(100% - 80px);
+        padding: 8px;
+        font-size: 13px;
+    }
+
+    .app_title {
+        font-size: 18px;
+    }
+
+    .chapter_index button {
+        flex: 1 1 46%;
+        text-align: left;
+        min-height: 32px;
+    }
+
+    .job_head {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .contact_layout {
+        flex-direction: column;
+    }
+
+    .contact_avatar {
+        width: 72px;
+        height: 72px;
+    }
+
+    .contact_links {
+        grid-template-columns: 1fr;
+    }
+
+    .contact_links a {
+        min-height: 44px;
+    }
+
+    /* bigger tap targets for desktop icons */
+    .drag_drop .icon {
+        width: 78px !important;
+        height: 84px !important;
+        margin-bottom: 0.6rem;
+    }
+
+    .drag_drop .icon img {
+        width: 46px !important;
+    }
+
+    .drag_drop .icon p {
+        font-size: 13px !important;
+    }
+
+    /* start menu should never run off the screen */
+    .start_popup {
+        max-height: calc(100svh - 48px);
+        overflow-y: auto;
+    }
+
+    .start_popup div {
+        min-height: 30px;
+    }
+
+    .footer .start_tap {
+        min-height: 26px;
+    }
+
+    /* bigger title-bar controls for thumbs */
+    .folder_barbtn div {
+        width: 24px !important;
+        height: 21px !important;
+    }
+
+    .folder_barbtn .dash {
+        top: 12px;
+    }
+
+    .folder_barbtn .x {
+        font-size: 20px;
+        bottom: 6px;
+    }
+}
+
+/* ============================================================
+   Bare content areas (file explorer, browser, notepad, terminal)
+   ============================================================ */
+
+.portfolio_window .portfolio_content.bare {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: hidden;
+}
+
+/* ---------- generic Win95 button ---------- */
+
+.win_btn,
+.mail_actions button,
+.bin_item_actions button,
+.bin_empty_btn,
+.tab_row button {
+    font-family: inherit;
+    font-size: 12px;
+    padding: 3px 10px;
+    background: #c0c0c0;
+    border: 2px solid;
+    border-color: #ffffff #000000 #000000 #ffffff;
+    box-shadow: inset -1px -1px #808080, inset 1px 1px #dfdfdf;
+    cursor: pointer;
+}
+
+.win_btn:active,
+.mail_actions button:active,
+.bin_item_actions button:active,
+.bin_empty_btn:active,
+.tab_row button:active {
+    border-color: #000000 #ffffff #ffffff #000000;
+    box-shadow: inset 1px 1px #808080;
+}
+
+/* ---------- My Computer ---------- */
+
+.portfolio_content.bare .drive_control {
+    padding-top: 2px;
+}
+
+.portfolio_content.bare .folder_content-mypc {
+    height: calc(100% - 34px);
+    width: 100%;
+    margin: 0;
+}
+
+.explorer_empty {
+    padding: 8px;
+    color: #555555;
+}
+
+/* ---------- Internet Explorer ---------- */
+
+.ie_layout {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.ie_layout .address_container_btn {
+    flex: 0 0 40px;
+}
+
+.ie_layout .address_container {
+    flex: 0 0 35px;
+}
+
+.btn_addy_disabled {
+    opacity: .5;
+}
+
+.ie_address_form {
+    display: flex;
+    align-items: center;
+    padding: 0 2px;
+}
+
+.ie_address_form input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 12px;
+    color: #000000;
+    padding: 1px 2px;
+}
+
+.ie_address_form button {
+    font-family: inherit;
+    font-size: 11px;
+    padding: 0 8px;
+    height: 18px;
+    background: #c0c0c0;
+    border: 1px solid;
+    border-color: #ffffff #000000 #000000 #ffffff;
+    cursor: pointer;
+}
+
+.ie_fav_toggle {
+    font-size: 11px;
+    padding: 2px 6px;
+    background: #c0c0c0;
+    border: 2px solid;
+    border-color: #ffffff #000000 #000000 #ffffff;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.ie_loading {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    padding: 2px 6px;
+    flex: 0 0 18px;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.ie_loading_track {
+    width: 90px;
+    flex: 0 0 90px;
+    height: 8px;
+    border: 1px solid #808080;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.ie_loading_bar {
+    width: 40%;
+    height: 100%;
+    background: #000080;
+    animation: ie_progress 1.2s linear infinite;
+}
+
+@keyframes ie_progress {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(300%); }
+}
+
+.portfolio_content .ie_content {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: calc(100% - 18px);
+    height: auto;
+    margin: 0 auto;
+    top: 0;
+    background: #ffffff;
+}
+
+.ie_content iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #ffffff;
+}
+
+.ie_frame_shield {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+}
+
+.ie_layout .ifram_text_container {
+    flex: 0 0 auto;
+    padding: 2px 0 4px;
+    top: 0;
+}
+
+/* IE start page */
+
+.ie_home_page {
+    height: 100%;
+    overflow-y: auto;
+    padding: 14px;
+    background: #ffffff;
+}
+
+.ie_home_head {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    border-bottom: 2px groove #c0c0c0;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+}
+
+.ie_home_head img {
+    width: 32px;
+    height: 32px;
+}
+
+.ie_home_head h2 {
+    font-size: 20px;
+}
+
+.ie_home_note {
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.ie_bookmark_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 6px;
+}
+
+.ie_bookmark_grid button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: inherit;
+    font-size: 12px;
+    padding: 6px;
+    text-align: left;
+    background: #f4f4f4;
+    border: 1px solid #808080;
+    border-right-color: #ffffff;
+    border-bottom-color: #ffffff;
+    cursor: pointer;
+}
+
+.ie_bookmark_grid button:hover {
+    background: #000080;
+    color: #ffffff;
+}
+
+.ie_bookmark_grid img {
+    width: 16px;
+}
+
+.ie_home_foot {
+    font-size: 11px;
+    color: #555555;
+    margin-top: 10px;
+}
+
+/* ---------- Notepad ---------- */
+
+.notepad_layout {
+    display: flex;
+    height: 100%;
+}
+
+.notepad_sidebar {
+    width: 220px;
+    flex: 0 0 220px;
+    overflow-y: auto;
+    background: #c0c0c0;
+    border-right: 2px groove #ffffff;
+    padding: 4px;
+}
+
+.notepad_group h4 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: #000080;
+    margin: 6px 2px 2px;
+    border-bottom: 1px dotted #808080;
+}
+
+.notepad_group button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+    font-size: 12px;
+    padding: 3px 6px;
+    background: transparent;
+    border: 1px dotted transparent;
+    cursor: pointer;
+}
+
+.notepad_group button:hover {
+    background: #000080;
+    color: #ffffff;
+}
+
+.notepad_group button.active {
+    background: #000080;
+    color: #ffffff;
+    border: 1px dotted #ffffff;
+}
+
+.notepad_main {
+    flex: 1;
+    min-width: 0;
+    padding: 6px;
+    background: #c0c0c0;
+}
+
+.notepad_page {
+    background: #ffffff;
+    height: 100%;
+    overflow-y: auto;
+    border: 2px solid #808080;
+    border-right-color: #ffffff;
+    border-bottom-color: #ffffff;
+    padding: 12px;
+}
+
+.notepad_page h2 {
+    font-size: 18px;
+    border-bottom: 1px dotted #999999;
+    margin-bottom: 4px;
+}
+
+.notepad_meta {
+    font-size: 11px;
+    color: #555555;
+    margin-bottom: 10px;
+}
+
+.notepad_page p:last-child {
+    white-space: pre-wrap;
+}
+
+/* ---------- Command Prompt ---------- */
+
+.terminal {
+    height: 100%;
+    background: #000000;
+    color: #c0c0c0;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 13px;
+    padding: 6px 8px;
+    overflow: hidden;
+    cursor: text;
+}
+
+.terminal_scroll {
+    height: 100%;
+    overflow-y: auto;
+}
+
+.terminal_line {
+    white-space: pre-wrap;
+    word-break: break-word;
+    line-height: 1.35;
+}
+
+.terminal_in {
+    color: #ffffff;
+}
+
+.terminal_prompt {
+    color: #ffffff;
+}
+
+.terminal_input_line {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.terminal_input_line input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: inherit;
+    padding: 0;
+}
+
+/* ---------- Mail ---------- */
+
+.mail_form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.mail_form label {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 13px;
+}
+
+.mail_form label > span {
+    width: 58px;
+    flex: 0 0 58px;
+    padding-top: 3px;
+}
+
+.mail_form input,
+.mail_form textarea {
+    flex: 1;
+    min-width: 0;
+    font-family: inherit;
+    font-size: 13px;
+    padding: 3px 4px;
+    border: 2px solid #808080;
+    border-right-color: #ffffff;
+    border-bottom-color: #ffffff;
+    background: #ffffff;
+    color: #000000;
+}
+
+.mail_form textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.mail_actions {
+    display: flex;
+    gap: 6px;
+    margin-left: 64px;
+}
+
+.mail_status {
+    background: #ffffe1;
+    border: 1px solid #808080;
+    padding: 4px 6px;
+    font-size: 12px;
+}
+
+.mail_note {
+    font-size: 11px;
+    color: #444444;
+    margin-top: 8px;
+}
+
+.mail_links {
+    margin-top: 10px;
+}
+
+/* ---------- Recycle Bin ---------- */
+
+.bin_list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+.bin_item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 6px;
+    background: #f4f4f4;
+    border: 1px solid #808080;
+    border-right-color: #ffffff;
+    border-bottom-color: #ffffff;
+}
+
+.bin_item img {
+    width: 28px;
+    height: 28px;
+}
+
+.bin_item_name {
+    flex: 1;
+    font-size: 13px;
+}
+
+.bin_item_actions {
+    display: flex;
+    gap: 4px;
+}
+
+.bin_empty {
+    padding: 10px;
+    color: #444444;
+}
+
+.bin_note {
+    color: #333333;
+}
+
+.bin_empty_btn {
+    margin-bottom: 6px;
+}
+
+/* ---------- Document windows ---------- */
+
+.doc_subtitle {
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.doc_figure {
+    margin: 8px 0;
+    padding: 3px;
+    background: #ffffff;
+    border: 1px solid #808080;
+    border-right-color: #ffffff;
+    border-bottom-color: #ffffff;
+}
+
+.doc_figure img {
+    display: block;
+    width: 100%;
+    max-height: 320px;
+    object-fit: contain;
+}
+
+.doc_figure figcaption {
+    font-size: 11px;
+    color: #444444;
+    padding-top: 3px;
+}
+
+.doc_section {
+    margin-bottom: 10px;
+}
+
+.doc_section h3 {
+    font-size: 14px;
+    margin-bottom: 2px;
+    border-bottom: 1px dotted #999999;
+}
+
+.doc_image_wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.doc_image_wrap img {
+    max-width: 100%;
+    max-height: 340px;
+    object-fit: contain;
+    border: 1px solid #808080;
+    background: #ffffff;
+}
+
+.doc_caption {
+    font-size: 12px;
+    color: #444444;
+}
+
+/* ---------- Experience tabs ---------- */
+
+.tab_row {
+    display: flex;
+    gap: 3px;
+    margin: 8px 0;
+    border-bottom: 2px groove #c0c0c0;
+    padding-bottom: 4px;
+    flex-wrap: wrap;
+}
+
+.tab_row button.active {
+    background: #ffffff;
+    border-color: #000000 #ffffff #ffffff #000000;
+    font-weight: bold;
+}
+
+.job_detail {
+    margin-top: 6px;
+}
+
+.detail_heading {
+    font-size: 14px;
+    margin: 8px 0 2px;
+}
+
+/* ---------- My Story extras ---------- */
+
+.story_head {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.story_avatar {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 auto;
+    object-fit: cover;
+    image-rendering: pixelated;
+    background: #ffffff;
+    border: 2px solid;
+    border-color: #808080 #ffffff #ffffff #808080;
+}
+
+.timeline_list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.timeline_list li {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.timeline_when {
+    flex: 0 0 92px;
+    height: fit-content;
+    font-size: 11px;
+    text-align: center;
+    background: #000080;
+    color: #ffffff;
+    padding: 2px 4px;
+}
+
+.timeline_list h4 {
+    font-size: 13px;
+}
+
+.timeline_list p {
+    font-size: 12px;
+}
+
+/* ---------- Projects grid ---------- */
+
+.project_grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.project_card {
+    display: flex;
+    flex-direction: column;
+}
+
+.project_actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: auto;
+    padding-top: 6px;
+}
+
+.project_actions a {
+    font-size: 11px;
+}
+
+/* ---------- GitHub ---------- */
+
+.git_note {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #333333;
+}
+
+/* ---------- IE editable address bar (original address box) ---------- */
+
+.address_box {
+    display: flex;
+    align-items: center;
+}
+
+.address_box input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 12px;
+    color: #000000;
+    padding: 0 2px;
+}
+
+.address_box button {
+    font-family: inherit;
+    font-size: 10px;
+    height: 16px;
+    padding: 0 6px;
+    margin-right: 18px; /* leave room for the dropdown arrow */
+    background: #c5c4c4;
+    border: 1px solid #808080;
+    border-top-color: #ffffff;
+    border-left-color: #ffffff;
+    cursor: pointer;
+}
+
+.address_box button:active {
+    border-color: #000000 #ffffff #ffffff #000000;
+}
+
+@media screen and (max-width: 620px) {
+    .folder_folder-open-project {
+        min-width: 0;
+        min-height: 0;
+        width: calc(100vw - 10px);
+    }
+
+    .address_container .address {
+        display: none;
+    }
+
+    .address_box input {
+        font-size: 11px;
+    }
+}
+
+/* ---------- Start menu submenu ---------- */
+
+.start_popup .start_sub_wrap {
+    position: relative;
+    width: 100%;
+    padding: 0;
+}
+
+.start_popup .sub_start_container {
+    left: 100%;
+    top: 0;
+    width: 160px;
+}
+
+.start_arrow {
+    margin-left: auto;
+    margin-right: 8px;
+    font-size: 10px;
+}
+
+.start_popup .groove {
+    margin: 2px 4px;
+    height: 1px;
+    border-top: 2px groove #efefef;
+}
+
+/* ============================================================
+   New apps - mobile adjustments
+   ============================================================ */
+
+@media screen and (max-width: 600px) {
+    .notepad_layout {
+        flex-direction: column;
+    }
+
+    .notepad_sidebar {
+        width: 100%;
+        flex: 0 0 132px;
+        border-right: none;
+        border-bottom: 2px groove #ffffff;
+    }
+
+    .project_grid {
+        grid-template-columns: 1fr;
+    }
+
+    .timeline_list li {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .timeline_when {
+        flex: none;
+        width: fit-content;
+    }
+
+    .mail_form label {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .mail_form label > span {
+        width: auto;
+        flex: none;
+    }
+
+    .mail_actions {
+        margin-left: 0;
+    }
+
+    .bin_item {
+        flex-wrap: wrap;
+    }
+
+    .bin_item_actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .btn_addy {
+        width: 32px;
+    }
+
+    .btn_addy p {
+        font-size: 8px;
+    }
+
+    .address_container .address {
+        display: none;
+    }
+
+    .ie_fav_toggle {
+        font-size: 10px;
+        padding: 2px 4px;
+    }
+
+    .ie_layout .address_container_btn {
+        flex: 0 0 44px;
+        overflow-x: auto;
+    }
+
+    .ie_home_page {
+        padding: 8px;
+    }
+
+    .ie_bookmark_grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .ie_content {
+        min-height: 200px;
+    }
+
+    .terminal {
+        font-size: 12px;
+        padding: 4px 6px;
+    }
+}
