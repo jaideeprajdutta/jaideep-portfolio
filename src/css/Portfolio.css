@@ -1114,36 +1114,66 @@
     margin: 8px 0 2px;
 }
 
-.role_timeline {
+.job_head_meta {
     display: flex;
     align-items: center;
     gap: 6px;
     flex-wrap: wrap;
-    margin: 4px 0 8px;
 }
 
-.role_step {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
+.current_badge {
+    background: #008000;
+    color: #ffffff;
+    font-size: 10px;
+    padding: 1px 6px;
+    border: 1px solid #004000;
+}
+
+.role_list {
+    margin: 8px 0;
+}
+
+.role_block {
+    position: relative;
+    border-left: 3px solid #000080;
+    padding: 0 0 8px 12px;
+    margin-bottom: 10px;
+}
+
+.role_block::before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    top: 2px;
+    width: 9px;
+    height: 9px;
+    background: #000080;
+    border: 1px solid #ffffff;
+}
+
+.role_head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 2px;
 }
 
 .role_title {
-    background: #000080;
-    color: #ffffff;
-    font-size: 12px;
-    padding: 1px 7px;
+    font-weight: bold;
+    font-size: 14px;
 }
 
 .role_when {
     font-size: 11px;
-    color: #333333;
+    color: #000080;
 }
 
-.role_arrow {
-    color: #000080;
-    font-weight: bold;
-    margin-left: 2px;
+.role_note {
+    font-size: 11px;
+    font-style: italic;
+    color: #444444;
+    margin-top: 2px;
 }
 
 /* ---------- My Story extras ---------- */
@@ -1309,6 +1339,530 @@
 }
 
 /* ============================================================
+   Games
+   ============================================================ */
+
+.game_wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.game_hud {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 12px;
+}
+
+.game_msg {
+    color: #000080;
+    font-weight: bold;
+}
+
+.game_hint {
+    font-size: 11px;
+    color: #555555;
+}
+
+.game_grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.game_card {
+    display: flex;
+    gap: 8px;
+    padding: 8px;
+    background: #f4f4f4;
+    border: 1px solid #808080;
+    border-right-color: #ffffff;
+    border-bottom-color: #ffffff;
+}
+
+.game_card img {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+}
+
+.game_card_body h3 {
+    font-size: 14px;
+}
+
+.game_card_body p {
+    font-size: 11px;
+    margin: 2px 0 6px;
+}
+
+/* ---------- snake ---------- */
+
+.snake_board {
+    display: grid;
+    grid-template-columns: repeat(18, 1fr);
+    width: 100%;
+    max-width: 360px;
+    aspect-ratio: 1;
+    margin: 0 auto;
+    background: #0a1a0a;
+    border: 3px solid;
+    border-color: #808080 #ffffff #ffffff #808080;
+}
+
+.snake_cell {
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.snake_body {
+    background: #33cc33;
+}
+
+.snake_head {
+    background: #b8ffb8;
+}
+
+.snake_food {
+    background: #cc2222;
+}
+
+.dpad {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.dpad > div {
+    display: flex;
+    gap: 4px;
+}
+
+.dpad button {
+    min-width: 58px;
+    min-height: 30px;
+    font-family: inherit;
+    font-size: 12px;
+    background: #c0c0c0;
+    border: 2px solid;
+    border-color: #ffffff #000000 #000000 #ffffff;
+    box-shadow: inset -1px -1px #808080, inset 1px 1px #dfdfdf;
+    cursor: pointer;
+}
+
+.dpad button:active {
+    border-color: #000000 #ffffff #ffffff #000000;
+}
+
+/* ---------- minesweeper ---------- */
+
+.ms_panel {
+    width: fit-content;
+    margin: 0 auto;
+    padding: 6px;
+    background: #c0c0c0;
+    border: 3px solid;
+    border-color: #ffffff #808080 #808080 #ffffff;
+}
+
+.ms_top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2px 6px;
+    margin-bottom: 6px;
+    background: #c0c0c0;
+    border: 2px solid;
+    border-color: #808080 #ffffff #ffffff #808080;
+}
+
+.ms_counter {
+    background: #000000;
+    color: #ff0000;
+    font-family: 'Courier New', monospace;
+    font-size: 18px;
+    padding: 0 4px;
+    letter-spacing: 1px;
+}
+
+.ms_face {
+    width: 30px;
+    height: 30px;
+    font-family: inherit;
+    background: #c0c0c0;
+    border: 2px solid;
+    border-color: #ffffff #808080 #808080 #ffffff;
+    cursor: pointer;
+}
+
+.ms_board {
+    display: grid;
+    background: #bdbdbd;
+    border: 3px solid;
+    border-color: #808080 #ffffff #ffffff #808080;
+}
+
+.ms_cell {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    background: #bdbdbd;
+    border: 2px solid;
+    border-color: #ffffff #808080 #808080 #ffffff;
+    cursor: pointer;
+}
+
+.ms_cell.ms_revealed {
+    background: #c6c6c6;
+    border: 1px solid #999999;
+    cursor: default;
+}
+
+.ms_cell.ms_flagged {
+    color: #cc0000;
+}
+
+.ms_cell.ms_mine {
+    background: #cc0000;
+    color: #000000;
+}
+
+.ms_n1 { color: #0000ff; }
+.ms_n2 { color: #008000; }
+.ms_n3 { color: #ff0000; }
+.ms_n4 { color: #000080; }
+.ms_n5 { color: #800000; }
+.ms_n6 { color: #008080; }
+.ms_n7 { color: #000000; }
+.ms_n8 { color: #808080; }
+
+/* ---------- solitaire ---------- */
+
+.solitaire {
+    --card-w: 64px;
+    --card-h: 88px;
+    height: 100%;
+    padding: 8px;
+    background: #0a6b3a;
+    border: 2px solid #063d22;
+    overflow: auto;
+}
+
+.sol_top_row {
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+}
+
+.sol_slot {
+    width: var(--card-w);
+    height: var(--card-h);
+    flex: 0 0 auto;
+}
+
+.sol_spacer {
+    flex: 1;
+}
+
+.sol_tableau {
+    display: flex;
+    gap: 6px;
+    margin-top: 14px;
+}
+
+.sol_column {
+    position: relative;
+    flex: 1 1 0;
+    min-height: calc(var(--card-h) + 130px);
+}
+
+.sol_card {
+    width: var(--card-w);
+    height: var(--card-h);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    padding: 2px 4px;
+    border: 1px solid #222222;
+    border-radius: 3px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.sol_front {
+    background: #ffffff;
+}
+
+.sol_front.red {
+    color: #cc0000;
+}
+
+.sol_back {
+    background:
+        repeating-linear-gradient(45deg, #1b2f7a 0 6px, #203a92 6px 12px);
+    border: 2px solid #ffffff;
+    outline: 1px solid #000000;
+}
+
+.sol_empty {
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px dashed rgba(255, 255, 255, 0.4);
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 18px;
+}
+
+.sol_card.selected {
+    outline: 2px solid #ffd700;
+}
+
+.sol_rank {
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.sol_suit {
+    font-size: 15px;
+    line-height: 1.1;
+    align-self: center;
+    margin-top: 4px;
+}
+
+.sol_footer {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.sol_footer .game_msg {
+    color: #ffd700;
+}
+
+/* ---------- pinball ---------- */
+
+.pinball_canvas {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+    border: 3px solid;
+    border-color: #808080 #ffffff #ffffff #808080;
+    background: #05060f;
+    touch-action: none;
+}
+
+.pinball_controls {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.pinball_controls button {
+    flex: 1;
+    min-height: 40px;
+    font-family: inherit;
+    font-size: 12px;
+    background: #c0c0c0;
+    border: 2px solid;
+    border-color: #ffffff #000000 #000000 #ffffff;
+    box-shadow: inset -1px -1px #808080, inset 1px 1px #dfdfdf;
+    cursor: pointer;
+    touch-action: none;
+}
+
+.pinball_controls button:active {
+    border-color: #000000 #ffffff #ffffff #000000;
+}
+
+/* ============================================================
+   Display properties / wallpaper
+   ============================================================ */
+
+.display_layout {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.display_preview_frame {
+    padding: 8px;
+    background: #c0c0c0;
+    border: 2px solid;
+    border-color: #808080 #ffffff #ffffff #808080;
+}
+
+.display_preview {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 2px solid #000000;
+    overflow: hidden;
+}
+
+.preview_icon {
+    position: absolute;
+    left: 1.2rem;
+    width: 14px;
+    height: 14px;
+    background: #c0c0c0;
+    border: 1px solid #000000;
+}
+
+.preview_icon:nth-child(1) { top: 1rem; }
+.preview_icon:nth-child(2) { top: 2.4rem; }
+
+.preview_taskbar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 14px;
+    background: #b3b2b2;
+    border-top: 1px solid #ffffff;
+}
+
+.display_preview_caption {
+    margin-top: 4px;
+    font-size: 11px;
+    text-align: center;
+}
+
+.display_list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+}
+
+.display_option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 6px;
+    font-family: inherit;
+    font-size: 12px;
+    text-align: left;
+    background: #c0c0c0;
+    border: 1px solid transparent;
+    cursor: pointer;
+}
+
+.display_option:hover {
+    background: #000080;
+    color: #ffffff;
+}
+
+.display_option.active {
+    outline: 1px dotted #000000;
+    background: #dfdfdf;
+}
+
+.display_option.active:hover {
+    color: #ffffff;
+}
+
+.display_swatch {
+    width: 48px;
+    height: 32px;
+    flex: 0 0 48px;
+    border: 1px solid #000000;
+}
+
+.display_actions {
+    display: flex;
+    gap: 6px;
+    justify-content: flex-end;
+}
+
+/* ============================================================
+   Visual polish - keep Win95, smooth the rough edges
+   ============================================================ */
+
+.folder_folder,
+.folder_folder-open-project {
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35), 4px 4px 12px rgba(0, 0, 0, 0.25);
+    transition: opacity .14s ease, box-shadow .14s ease;
+}
+
+.folder_folder .folder_dragbar,
+.folder_folder-open-project .folder_dragbar {
+    transition: background-color .12s ease;
+}
+
+.folder_barbtn div {
+    transition: background-color .08s ease, box-shadow .08s ease;
+}
+
+.folder_barbtn div:hover {
+    background: #dcdcdc;
+}
+
+.start_popup {
+    animation: startIn .12s ease-out;
+    transform-origin: bottom left;
+    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+@keyframes startIn {
+    from { opacity: 0; transform: translateY(6px) scale(.98); }
+    to { opacity: 1; transform: none; }
+}
+
+.window_rightclick_container {
+    animation: menuIn .09s ease-out;
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
+}
+
+@keyframes menuIn {
+    from { opacity: 0; transform: translateY(-2px); }
+    to { opacity: 1; transform: none; }
+}
+
+.start_tap {
+    transition: background-color .08s ease, box-shadow .08s ease;
+}
+
+.start_tap:hover {
+    background: #d4d2d2;
+}
+
+.drag_drop .icon img {
+    transition: filter .1s ease, transform .1s ease;
+}
+
+.drag_drop .icon:hover img {
+    filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.35));
+}
+
+.portfolio_window .portfolio_content {
+    scroll-behavior: smooth;
+    line-height: 1.5;
+}
+
+.app_title {
+    letter-spacing: .2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .folder_folder,
+    .folder_folder-open-project,
+    .start_popup,
+    .window_rightclick_container,
+    .start_tap,
+    .drag_drop .icon img {
+        animation: none;
+        transition: none;
+    }
+}
+
+/* ============================================================
    New apps - mobile adjustments
    ============================================================ */
 
@@ -1398,5 +1952,65 @@
     .terminal {
         font-size: 12px;
         padding: 4px 6px;
+    }
+
+    /* games + display properties */
+    .game_grid {
+        grid-template-columns: 1fr;
+    }
+
+    .game_card img {
+        width: 32px;
+        height: 32px;
+        flex-basis: 32px;
+    }
+
+    .ms_cell {
+        width: 24px;
+        height: 24px;
+        font-size: 13px;
+    }
+
+    .ms_panel {
+        padding: 4px;
+    }
+
+    .solitaire {
+        --card-w: 42px;
+        --card-h: 58px;
+        padding: 5px;
+    }
+
+    .sol_top_row,
+    .sol_tableau {
+        gap: 3px;
+    }
+
+    .sol_rank,
+    .sol_suit {
+        font-size: 11px;
+    }
+
+    .sol_column {
+        min-height: calc(var(--card-h) + 100px);
+    }
+
+    .pinball_controls button {
+        min-height: 44px;
+    }
+
+    .display_list {
+        grid-template-columns: 1fr;
+    }
+
+    .display_swatch {
+        width: 38px;
+        height: 26px;
+        flex-basis: 38px;
+    }
+
+    .dpad button {
+        min-width: 64px;
+        min-height: 36px;
     }
 }

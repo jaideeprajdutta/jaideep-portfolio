@@ -53,6 +53,8 @@ documents['readme'] = {
         'growth & gtm: my computer → growth & gtm, or the start menu. it is not on the desktop.',
         'project links and github: open a project window and use its buttons, or open the github app.',
         'contact details: the mail app has my email, github, linkedin and x.',
+        'games: start → games, or my computer → games. minesweeper, solitaire, pinball and snake all actually play.',
+        'wallpaper: start → display properties, or the little monitor next to the clock. it remembers your pick.',
         'feeling brave: open the command prompt and type "help".',
       ],
     },

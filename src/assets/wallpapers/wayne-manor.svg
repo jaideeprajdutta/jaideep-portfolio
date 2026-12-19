@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="wsky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#05060c"/>
+      <stop offset="0.55" stop-color="#101726"/>
+      <stop offset="1" stop-color="#1a1f2b"/>
+    </linearGradient>
+    <radialGradient id="wmoon" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f2f5fa" stop-opacity=".95"/>
+      <stop offset="0.45" stop-color="#dbe4f2" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#dbe4f2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fa3c4" stop-opacity="0"/>
+      <stop offset="1" stop-color="#8fa3c4" stop-opacity=".18"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#wsky)"/>
+
+  <circle cx="480" cy="260" r="240" fill="url(#wmoon)"/>
+  <circle cx="480" cy="260" r="90" fill="#eef3fa" opacity=".8"/>
+  <circle cx="455" cy="240" r="13" fill="#d3dceb" opacity=".55"/>
+  <circle cx="506" cy="286" r="8" fill="#d3dceb" opacity=".45"/>
+
+  <g fill="#0b0e15">
+    <path d="M1350 330 q8 -18 16 0 q14 -4 20 10 q-10 -2 -14 8 q-6 -8 -14 -4 q-2 -10 -8 -14 z"/>
+    <path d="M1480 260 q6 -14 12 0 q11 -3 15 8 q-8 -2 -11 6 q-5 -6 -11 -3 q-2 -8 -5 -11 z"/>
+    <path d="M1260 420 q5 -11 10 0 q9 -2 12 6 q-6 -1 -9 5 q-4 -5 -9 -2 q-1 -7 -4 -9 z"/>
+  </g>
+
+  <path d="M0 900 Q400 780 760 840 T1320 820 T1920 880 L1920 1080 L0 1080 Z" fill="#080a10"/>
+  <path d="M0 980 Q500 900 1000 950 T1920 930 L1920 1080 L0 1080 Z" fill="#05060a"/>
+
+  <g fill="#0a0d14" stroke="#1b2230" stroke-width="2">
+    <rect x="1050" y="640" width="520" height="260"/>
+    <polygon points="1030,640 1160,520 1290,640"/>
+    <polygon points="1240,640 1350,540 1460,640"/>
+    <polygon points="1420,640 1520,560 1620,640"/>
+    <rect x="1120" y="520" width="60" height="380"/>
+    <polygon points="1100,520 1150,440 1200,520"/>
+    <rect x="1460" y="560" width="50" height="340"/>
+    <polygon points="1445,560 1485,490 1525,560"/>
+    <rect x="980" y="720" width="80" height="180"/>
+    <polygon points="965,720 1020,660 1075,720"/>
+  </g>
+
+  <g fill="#e8bd6a" opacity=".55">
+    <rect x="1090" y="690" width="18" height="26"/>
+    <rect x="1140" y="690" width="18" height="26"/>
+    <rect x="1260" y="700" width="18" height="26"/>
+    <rect x="1320" y="700" width="18" height="26"/>
+    <rect x="1480" y="720" width="18" height="26"/>
+    <rect x="1135" y="560" width="14" height="20"/>
+  </g>
+
+  <g stroke="#141a24" stroke-width="6" fill="none">
+    <path d="M900 900 L900 1080"/>
+    <path d="M1720 920 L1720 1080"/>
+    <path d="M900 920 L1090 940"/>
+    <path d="M1720 950 L1500 950"/>
+  </g>
+
+  <rect y="860" width="1920" height="220" fill="url(#mist)"/>
+</svg>

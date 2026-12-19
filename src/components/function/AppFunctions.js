@@ -14,6 +14,12 @@ import notepad from '../../assets/notepad.png'
 import cmd from '../../assets/cmd.svg'
 import jpeg from '../../assets/jpeg.png'
 import file4 from '../../assets/file4download.png'
+import games from '../../assets/hobby.png'
+import minesweeper from '../../assets/minesweeper.svg'
+import solitaire from '../../assets/solitaire.svg'
+import pinball from '../../assets/pinball.svg'
+import snake from '../../assets/snake.svg'
+import display from '../../assets/display.png'
 
 
 // style function for taskbar buttons (pressed / unpressed)
@@ -100,6 +106,25 @@ export function imageMapping (name, type) {
     case 'recycle bin':
     case 'recyclebin':
       return binEmp;
+
+    case 'games':
+      return games;
+
+    case 'minesweeper':
+      return minesweeper;
+
+    case 'solitaire':
+      return solitaire;
+
+    case '3d pinball':
+    case 'pinball':
+      return pinball;
+
+    case 'snake':
+      return snake;
+
+    case 'display properties':
+      return display;
 
     default:
       if(type === 'folder') {

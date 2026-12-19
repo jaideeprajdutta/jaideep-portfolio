@@ -2,6 +2,7 @@ import { useEffect, useRef, useContext, useState } from 'react';
 import UseContext from '../Context'
 import startIcon from '../assets/95icon.png';
 import sidebar from '../assets/sidebar95.png';
+import display from '../assets/display.png';
 import { imageMapping } from './function/AppFunctions';
 import { BsFillCaretRightFill } from 'react-icons/bs';
 
@@ -141,6 +142,14 @@ export default function Footer() {
             </div>
 
             <div className="time">
+                <div className="icon_time_container">
+                    <img src={display} alt="display properties"
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            handleShow('display properties');
+                        }}
+                    />
+                </div>
                 <div className='p_time_div'>
                     <p>{time}</p>
                 </div>
@@ -169,6 +178,24 @@ export default function Footer() {
                                 <span>{app}</span>
                             </div>
                         ))}
+
+                        <div className="groove" aria-hidden="true"></div>
+
+                        <div className="start_app" role="menuitem" tabIndex={0}
+                            onClick={(e) => { e.stopPropagation(); handleShow('games'); }}
+                            onKeyDown={(e) => { if (e.key === 'Enter') handleShow('games'); }}
+                        >
+                            <img src={imageMapping('games')} alt="" />
+                            <span>games</span>
+                        </div>
+
+                        <div className="start_app" role="menuitem" tabIndex={0}
+                            onClick={(e) => { e.stopPropagation(); handleShow('display properties'); }}
+                            onKeyDown={(e) => { if (e.key === 'Enter') handleShow('display properties'); }}
+                        >
+                            <img src={imageMapping('display properties')} alt="" />
+                            <span>display properties</span>
+                        </div>
 
                         <div className="groove" aria-hidden="true"></div>
 

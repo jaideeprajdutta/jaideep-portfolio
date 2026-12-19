@@ -17,8 +17,15 @@ import CommandPrompt from './apps/CommandPrompt';
 import InternetExplorer from './apps/InternetExplorer';
 import MyComputer from './apps/MyComputer';
 import RecycleBin from './apps/RecycleBin';
+import Games from './apps/Games';
+import Minesweeper from './apps/games/Minesweeper';
+import Solitaire from './apps/games/Solitaire';
+import Pinball from './apps/games/Pinball';
+import Snake from './apps/games/Snake';
+import DisplayProperties from './apps/DisplayProperties';
 import DocWindow from './apps/DocWindow';
 import { documents } from './content/documents';
+import { applyWallpaper, getWallpaper, loadWallpaperId } from './content/wallpapers';
 import {
   StyleHide, imageMapping,
   iconContainerSize, iconImgSize, iconTextSize,
@@ -90,6 +97,12 @@ function App() {
   const [IEExpand, setIEExpand] = useState(windowState());
   const [MyComputerExpand, setMyComputerExpand] = useState(windowState());
   const [BinExpand, setBinExpand] = useState(windowState());
+  const [GamesExpand, setGamesExpand] = useState(windowState());
+  const [MinesweeperExpand, setMinesweeperExpand] = useState(windowState());
+  const [SolitaireExpand, setSolitaireExpand] = useState(windowState());
+  const [PinballExpand, setPinballExpand] = useState(windowState());
+  const [SnakeExpand, setSnakeExpand] = useState(windowState());
+  const [DisplayPropertiesExpand, setDisplayPropertiesExpand] = useState(windowState());
 
   // dynamic document windows (projects, photos, readme...)
   const [docWindows, setDocWindows] = useState([]);
@@ -120,6 +133,10 @@ function App() {
   const iconScreenSize = 3; // fixed icon size
 
   // ---------------- persistence ----------------
+  useEffect(() => { // restore the chosen wallpaper as soon as the desktop loads
+    applyWallpaper(getWallpaper(loadWallpaperId()));
+  }, []);
+
   useEffect(() => {
     localStorage.setItem(STORAGE_ICONS, JSON.stringify(desktopIcon));
   }, [desktopIcon]);
@@ -263,6 +280,12 @@ function App() {
       { name: 'internet explorer', setter: setIEExpand, usestate: IEExpand },
       { name: 'my computer', setter: setMyComputerExpand, usestate: MyComputerExpand },
       { name: 'recycle bin', setter: setBinExpand, usestate: BinExpand },
+      { name: 'games', setter: setGamesExpand, usestate: GamesExpand },
+      { name: 'minesweeper', setter: setMinesweeperExpand, usestate: MinesweeperExpand },
+      { name: 'solitaire', setter: setSolitaireExpand, usestate: SolitaireExpand },
+      { name: '3d pinball', setter: setPinballExpand, usestate: PinballExpand },
+      { name: 'snake', setter: setSnakeExpand, usestate: SnakeExpand },
+      { name: 'display properties', setter: setDisplayPropertiesExpand, usestate: DisplayPropertiesExpand },
     ];
 
     const docItems = docWindows.map(doc => ({
@@ -529,6 +552,12 @@ function App() {
     IEExpand, setIEExpand,
     MyComputerExpand, setMyComputerExpand,
     BinExpand, setBinExpand,
+    GamesExpand, setGamesExpand,
+    MinesweeperExpand, setMinesweeperExpand,
+    SolitaireExpand, setSolitaireExpand,
+    PinballExpand, setPinballExpand,
+    SnakeExpand, setSnakeExpand,
+    DisplayPropertiesExpand, setDisplayPropertiesExpand,
     docWindows, setDocWindows,
 
     // desktop
@@ -595,6 +624,12 @@ function App() {
       <InternetExplorer />
       <MyComputer />
       <RecycleBin />
+      <Games />
+      <Minesweeper />
+      <Solitaire />
+      <Pinball />
+      <Snake />
+      <DisplayProperties />
       {docWindows.map(doc => (
         <DocWindow
           key={doc.id}

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="rsky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#04060a"/>
+      <stop offset="0.6" stop-color="#0b1018"/>
+      <stop offset="1" stop-color="#121722"/>
+    </linearGradient>
+    <linearGradient id="reflection" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8a34a" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#e8a34a" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="wet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a212d"/>
+      <stop offset="1" stop-color="#05070b"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#rsky)"/>
+
+  <g fill="#070a10">
+    <rect x="0" y="360" width="260" height="560"/>
+    <rect x="290" y="440" width="180" height="480"/>
+    <rect x="500" y="320" width="220" height="600"/>
+    <rect x="760" y="470" width="160" height="450"/>
+    <rect x="960" y="380" width="240" height="540"/>
+    <rect x="1240" y="500" width="150" height="420"/>
+    <rect x="1430" y="350" width="210" height="570"/>
+    <rect x="1680" y="440" width="240" height="480"/>
+  </g>
+
+  <g fill="#f0c46a" opacity=".4">
+    <rect x="40" y="420" width="10" height="14"/><rect x="90" y="470" width="10" height="14"/>
+    <rect x="330" y="500" width="10" height="14"/><rect x="420" y="560" width="10" height="14"/>
+    <rect x="540" y="390" width="10" height="14"/><rect x="620" y="450" width="10" height="14"/>
+    <rect x="800" y="530" width="10" height="14"/><rect x="1010" y="450" width="10" height="14"/>
+    <rect x="1100" y="520" width="10" height="14"/><rect x="1280" y="560" width="10" height="14"/>
+    <rect x="1480" y="420" width="10" height="14"/><rect x="1560" y="490" width="10" height="14"/>
+    <rect x="1730" y="500" width="10" height="14"/><rect x="1810" y="570" width="10" height="14"/>
+  </g>
+
+  <g>
+    <rect x="1540" y="300" width="10" height="620" fill="#0a0d12"/>
+    <circle cx="1545" cy="300" r="26" fill="#f2d38a" opacity=".18"/>
+    <circle cx="1545" cy="300" r="8" fill="#f2d38a" opacity=".8"/>
+    <ellipse cx="1545" cy="930" rx="90" ry="16" fill="#f2d38a" opacity=".12"/>
+  </g>
+
+  <rect y="880" width="1920" height="200" fill="url(#wet)"/>
+  <rect x="1500" y="880" width="90" height="200" fill="url(#reflection)" opacity=".8"/>
+  <rect x="380" y="880" width="60" height="200" fill="url(#reflection)" opacity=".35"/>
+
+  <g stroke="#9fb3cc" stroke-width="1.4" opacity=".22">
+    <line x1="120" y1="0" x2="60" y2="300"/>
+    <line x1="320" y1="40" x2="260" y2="360"/>
+    <line x1="520" y1="0" x2="450" y2="340"/>
+    <line x1="760" y1="60" x2="700" y2="400"/>
+    <line x1="980" y1="0" x2="910" y2="380"/>
+    <line x1="1200" y1="30" x2="1130" y2="420"/>
+    <line x1="1420" y1="0" x2="1350" y2="360"/>
+    <line x1="1640" y1="50" x2="1570" y2="440"/>
+    <line x1="1820" y1="0" x2="1750" y2="380"/>
+    <line x1="240" y1="420" x2="190" y2="700"/>
+    <line x1="640" y1="460" x2="590" y2="760"/>
+    <line x1="1040" y1="430" x2="990" y2="720"/>
+    <line x1="1380" y1="470" x2="1330" y2="780"/>
+    <line x1="1700" y1="440" x2="1650" y2="740"/>
+  </g>
+</svg>
