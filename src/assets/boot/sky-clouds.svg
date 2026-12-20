@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5f93c8"/>
+      <stop offset="0.45" stop-color="#8fb9e0"/>
+      <stop offset="1" stop-color="#d3e4f2"/>
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="softer" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+    <filter id="wisp" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#skyGrad)"/>
+
+  <!-- large cloud masses -->
+  <g fill="#ffffff" filter="url(#softer)" opacity=".92">
+    <ellipse cx="250" cy="150" rx="240" ry="80"/>
+    <ellipse cx="420" cy="105" rx="190" ry="62"/>
+    <ellipse cx="120" cy="230" rx="200" ry="70"/>
+    <ellipse cx="330" cy="235" rx="160" ry="58"/>
+    <ellipse cx="1180" cy="120" rx="220" ry="70"/>
+    <ellipse cx="1400" cy="185" rx="210" ry="68"/>
+    <ellipse cx="1000" cy="205" rx="150" ry="48"/>
+    <ellipse cx="1450" cy="420" rx="190" ry="58"/>
+    <ellipse cx="1150" cy="610" rx="180" ry="50"/>
+    <ellipse cx="180" cy="640" rx="200" ry="55"/>
+  </g>
+
+  <!-- mid puffs -->
+  <g fill="#ffffff" filter="url(#soft)" opacity=".8">
+    <ellipse cx="180" cy="140" rx="150" ry="46"/>
+    <ellipse cx="360" cy="165" rx="130" ry="40"/>
+    <ellipse cx="80" cy="320" rx="140" ry="40"/>
+    <ellipse cx="470" cy="260" rx="100" ry="32"/>
+    <ellipse cx="1260" cy="140" rx="140" ry="42"/>
+    <ellipse cx="1500" cy="260" rx="120" ry="36"/>
+    <ellipse cx="1360" cy="500" rx="130" ry="36"/>
+    <ellipse cx="1000" cy="690" rx="120" ry="32"/>
+    <ellipse cx="300" cy="720" rx="140" ry="36"/>
+    <ellipse cx="700" cy="80" rx="110" ry="30"/>
+  </g>
+
+  <!-- thin wisps -->
+  <g fill="#ffffff" filter="url(#wisp)" opacity=".55">
+    <ellipse cx="520" cy="330" rx="120" ry="18"/>
+    <ellipse cx="900" cy="300" rx="140" ry="16"/>
+    <ellipse cx="760" cy="520" rx="150" ry="16"/>
+    <ellipse cx="1300" cy="380" rx="110" ry="14"/>
+    <ellipse cx="420" cy="500" rx="120" ry="14"/>
+    <ellipse cx="1050" cy="780" rx="130" ry="16"/>
+    <ellipse cx="220" cy="450" rx="100" ry="12"/>
+  </g>
+
+  <!-- haze near the bottom -->
+  <rect y="720" width="1600" height="180" fill="#ffffff" opacity=".18" filter="url(#softer)"/>
+</svg>

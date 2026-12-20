@@ -8,6 +8,7 @@
     position: absolute;
     width: 100%;
     height: 100svh;
+    height: 100dvh;
     overflow: hidden;
     -webkit-user-select: none;
     -moz-user-select: none;
@@ -90,13 +91,23 @@ select {
 
 body {
     font-family: 'win95', sans-serif;
-  background: #04121a url('./assets/wallpapers/pixel-batman-over-gotham.webp');
+  background: #04121a;
   height: 100svh;
-  background-size: cover;
-  background-position: center;
-  background-repeat: repeat;
+  height: 100dvh;
   overflow: hidden;
-  background-repeat: no-repeat;
+}
+
+/* the wallpaper only covers the desktop area, never the taskbar strip */
+.wallpaper_layer {
+    position: fixed;
+    left: 0;
+    top: 0;
+    right: 0;
+    height: calc(100svh - 35px);
+    height: calc(100dvh - 35px);
+    z-index: 0;
+    pointer-events: none;
+    background: #04121a url('./assets/wallpapers/pixel-batman-over-gotham.webp') center / cover no-repeat;
 }
 
 
@@ -745,6 +756,7 @@ body {
 .bound {
     width: 100svw;
     height: 96svh;
+    height: calc(100dvh - 35px);
     padding-top: .5rem;
     padding-right: .5rem;
     overflow: hidden;

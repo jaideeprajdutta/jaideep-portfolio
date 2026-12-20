@@ -1,0 +1,302 @@
+/* ============================================================
+   Windows 95 startup screen (sky + clouds + authentic flag)
+   ============================================================ */
+
+.boot_overlay {
+    position: fixed;
+    inset: 0;
+    /* above every menu / window / taskbar layer in the shell */
+    z-index: 100000000000000;
+    overflow: hidden;
+    background: #8fb9e0;
+    cursor: default;
+    user-select: none;
+    -webkit-user-select: none;
+    opacity: 1;
+}
+
+.boot_overlay.boot_fading {
+    opacity: 0;
+    transition: opacity .5s ease;
+}
+
+/* ---------- sky ---------- */
+
+.boot_clouds {
+    position: absolute;
+    inset: -3%;
+    background: url('../assets/boot/sky-clouds.svg') center / cover no-repeat;
+    animation: cloudDrift 55s ease-in-out infinite alternate;
+}
+
+@keyframes cloudDrift {
+    from { transform: translateX(0); }
+    to { transform: translateX(-1.4%); }
+}
+
+/* ---------- microsoft wordmark, top right ---------- */
+
+.boot_wordmark {
+    position: absolute;
+    top: 12px;
+    right: 22px;
+    z-index: 2;
+    color: #111111;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(18px, 2.4vw, 30px);
+    font-weight: bold;
+    font-style: italic;
+    letter-spacing: -.5px;
+    line-height: 1;
+}
+
+.boot_reg {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: .45em;
+    font-style: normal;
+    font-weight: normal;
+    vertical-align: super;
+    line-height: 0;
+}
+
+/* ---------- centre composition ---------- */
+
+.boot_stage {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 5vh;
+}
+
+.boot_logo_wrap {
+    width: clamp(160px, 24vw, 250px);
+    opacity: 0;
+    animation: bootIn .35s ease-out .25s forwards;
+}
+
+.boot_flag svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* trail pixels resolve in, right to left */
+.boot_flag .trail_px {
+    opacity: 0;
+    animation: trailIn .32s ease-out forwards;
+    animation-delay: var(--trail-delay, 0ms);
+}
+
+@keyframes trailIn {
+    to { opacity: 1; }
+}
+
+.boot_type {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 2px;
+    margin-left: clamp(8px, 5vw, 64px);
+    line-height: .82;
+}
+
+.type_microsoft {
+    margin-left: clamp(14px, 4vw, 44px);
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(26px, 5vw, 52px);
+    font-weight: normal;
+    letter-spacing: -1px;
+    opacity: 0;
+    animation: bootIn .35s ease-out .5s forwards;
+}
+
+.type_row {
+    display: flex;
+    align-items: flex-end;
+    opacity: 0;
+    animation: bootIn .35s ease-out .65s forwards;
+}
+
+.type_windows {
+    color: #000000;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(42px, 8.5vw, 94px);
+    font-weight: 900;
+    letter-spacing: -4px;
+}
+
+.type_windows .boot_reg {
+    margin-left: 6px;
+    margin-right: 2px;
+    letter-spacing: 0;
+}
+
+.type_95 {
+    margin-left: .03em;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(48px, 9.5vw, 108px);
+    font-weight: 300;
+    letter-spacing: -2px;
+}
+
+.type_ie {
+    align-self: flex-end;
+    margin-top: .18em;
+    color: #000000;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(14px, 2.2vw, 26px);
+    font-weight: normal;
+    letter-spacing: -.2px;
+    opacity: 0;
+    animation: bootIn .35s ease-out .8s forwards;
+}
+
+/* ---------- loading bar, bottom left (like the reference) ---------- */
+
+.boot_bar_corner {
+    position: absolute;
+    left: 22px;
+    bottom: 20px;
+    z-index: 2;
+    width: clamp(110px, 14vw, 160px);
+    opacity: 0;
+    animation: bootIn .3s ease-out .9s forwards;
+}
+
+.boot_progress {
+    display: flex;
+    gap: 1px;
+    height: 10px;
+    padding: 2px;
+    background: #7d7d7d;
+    border: 1px solid #e8e8e8;
+    border-right-color: #3d3d3d;
+    border-bottom-color: #3d3d3d;
+}
+
+/* each blue rectangle switches on in turn, left to right */
+.boot_segment {
+    flex: 1 1 0;
+    background: #0000a8;
+    opacity: 0;
+    animation: segmentOn .01s linear forwards;
+    animation-delay: calc(1s + var(--i) * 0.12s);
+}
+
+@keyframes segmentOn {
+    to { opacity: 1; }
+}
+
+/* ---------- skip ---------- */
+
+.boot_skip {
+    position: absolute;
+    right: 14px;
+    bottom: 10px;
+    z-index: 2;
+    padding: 4px 6px;
+    background: none;
+    border: none;
+    color: rgba(20, 30, 45, .55);
+    font-family: 'win95', Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.boot_skip:hover,
+.boot_skip:focus-visible {
+    color: #000000;
+    outline: 1px dotted #000000;
+    outline-offset: 2px;
+}
+
+/* ---------- shared ---------- */
+
+@keyframes bootIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ---------- reduced motion / forced static ---------- */
+
+.boot_reduce .boot_clouds,
+.boot_reduce .boot_flag .trail_px {
+    animation: none;
+}
+
+.boot_reduce .trail_px {
+    opacity: 1;
+}
+
+.boot_reduce .boot_segment {
+    opacity: 1;
+    animation: none;
+}
+
+.boot_reduce .boot_logo_wrap,
+.boot_reduce .type_microsoft,
+.boot_reduce .type_row,
+.boot_reduce .type_ie,
+.boot_reduce .boot_bar_corner {
+    opacity: 1;
+    animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .boot_clouds,
+    .boot_flag .trail_px {
+        animation: none;
+    }
+
+    .trail_px {
+        opacity: 1;
+    }
+
+    .boot_segment {
+        opacity: 1;
+        animation: none;
+    }
+
+    .boot_logo_wrap,
+    .type_microsoft,
+    .type_row,
+    .type_ie,
+    .boot_bar_corner {
+        opacity: 1;
+        animation: none;
+    }
+}
+
+/* ---------- mobile ---------- */
+
+@media screen and (max-width: 480px) {
+    .boot_stage {
+        padding-bottom: 8vh;
+    }
+
+    .boot_wordmark {
+        top: 8px;
+        right: 12px;
+    }
+
+    .boot_type {
+        margin-left: 0;
+    }
+
+    .boot_bar_corner {
+        left: 10px;
+        bottom: 12px;
+        width: 110px;
+    }
+
+    .boot_skip {
+        right: 8px;
+        bottom: 6px;
+    }
+}

@@ -3,6 +3,7 @@ import UserContext from './Context'
 import Footer from './components/Footer';
 import Dragdrop from './components/Dragdrop';
 import RightClickWindows from './components/RightClickWindows';
+import BootScreen from './components/BootScreen';
 import iconInfo from './icon.json'
 import MyStory from './apps/MyStory';
 import Experience from './apps/Experience';
@@ -25,7 +26,7 @@ import Snake from './apps/games/Snake';
 import DisplayProperties from './apps/DisplayProperties';
 import DocWindow from './apps/DocWindow';
 import { documents } from './content/documents';
-import { applyWallpaper, getWallpaper, loadWallpaperId } from './content/wallpapers';
+import { applyWallpaper, getWallpaper, loadWallpaperId, reapplyWallpaper } from './content/wallpapers';
 import {
   StyleHide, imageMapping,
   iconContainerSize, iconImgSize, iconTextSize,
@@ -135,6 +136,12 @@ function App() {
   // ---------------- persistence ----------------
   useEffect(() => { // restore the chosen wallpaper as soon as the desktop loads
     applyWallpaper(getWallpaper(loadWallpaperId()));
+
+    // keep the wallpaper geometry in sync with the real viewport (window resize,
+    // devtools dock/undock, device rotation)
+    const onResize = () => reapplyWallpaper();
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
   }, []);
 
   useEffect(() => {
@@ -611,6 +618,7 @@ function App() {
 
   return (
     <UserContext.Provider value={contextValue}>
+      <div className="wallpaper_layer" aria-hidden="true" />
       <MyStory />
       <Experience />
       <Projects />
@@ -644,6 +652,7 @@ function App() {
       <RightClickWindows />
       <Dragdrop />
       <Footer />
+      <BootScreen />
     </UserContext.Provider>
   );
 }
