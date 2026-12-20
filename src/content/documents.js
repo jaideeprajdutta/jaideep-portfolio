@@ -1,9 +1,16 @@
 import { projects } from './projects';
-import avatar from '../../Pixel Avatar Jai.png';
-import scoutShot from '../../images/Scout Tool SS.png';
-import peerMartShot from '../../images/Peer Mart SS.png';
-import homeWorthShot from '../../images/HomeWorth AI SS.jpg';
-import networkLab from '../../images/Network Lab SS.jpg';
+import adpMeetup from '../images/ADP meetup.jpg';
+import bestPaper from '../images/best paper.jpg';
+import ewbMeet from '../images/EWB all india meet.jpg';
+import mongoHackathon from '../images/mongoDB hackathon.jpg';
+import osSecurity1 from '../images/open source security meet 1.jpeg';
+import osSecurity2 from '../images/open source security meet 2.jpg';
+import osSecurity3 from '../images/open source security meet 3.jpg';
+import paperPitch from '../images/paper pitch.jpg';
+import securityFestival from '../images/security & blockchain festival.jpg';
+import techMeet from '../images/tech meet.jpg';
+import blockbusterDirector from '../images/with blockbuster director.jpg';
+import yaapEvent from '../images/yaap after event.jpg';
 
 // Documents that can be opened in the DocViewer window (projects, photos, readme).
 export const documents = {};
@@ -27,11 +34,18 @@ const photo = (id, title, image, caption) => {
   documents[id] = { id, title, icon: 'photo', kind: 'image', image, caption };
 };
 
-photo('photo-avatar', 'pixel avatar', avatar, 'me, rendered in pixels.');
-photo('photo-scout', 'scout screenshot', scoutShot, 'scout running in a terminal.');
-photo('photo-peermart', 'peermart screenshot', peerMartShot, 'the peermart marketplace.');
-photo('photo-homeworth', 'homeworth ai screenshot', homeWorthShot, 'homeworth ai prediction output.');
-photo('photo-networklab', 'network lab screenshot', networkLab, 'security lab work from the oasis infobyte internship.');
+photo('photo-adp-meetup', 'adp meetup', adpMeetup);
+photo('photo-best-paper', 'best paper', bestPaper);
+photo('photo-ewb-meet', 'ewb all india meet', ewbMeet);
+photo('photo-mongodb-hackathon', 'mongodb hackathon', mongoHackathon);
+photo('photo-os-security-1', 'open source security meet 1', osSecurity1);
+photo('photo-os-security-2', 'open source security meet 2', osSecurity2);
+photo('photo-os-security-3', 'open source security meet 3', osSecurity3);
+photo('photo-paper-pitch', 'paper pitch', paperPitch);
+photo('photo-security-festival', 'security & blockchain festival', securityFestival);
+photo('photo-tech-meet', 'tech meet', techMeet);
+photo('photo-blockbuster-director', 'with blockbuster director', blockbusterDirector);
+photo('photo-yaap-event', 'yaap after event', yaapEvent);
 
 documents['readme'] = {
   id: 'readme',

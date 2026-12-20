@@ -34,7 +34,7 @@ export const notes = [
     title: 'why growth needs a system',
     category: 'product observations',
     date: '2026-12-05',
-    body: `marketing was never just posting and hoping. the gtm operations lab phase taught me to document experiments and track what actually moved. signalbase and the agentcard campaign each gave me a different perspective on what works and what's noise. growthos is that whole mess turned into a tool.`,
+    body: `marketing was never just posting and hoping. running affiliate experiments taught me to document what actually moved instead of trusting vibes. growthos is that whole mess turned into a tool: research, evidence, opportunities, experiments and the reasoning behind them.`,
   },
   {
     id: 'growth-os-idea',
@@ -49,6 +49,13 @@ export const notes = [
     category: 'personal reflections',
     date: '2026-12-07',
     body: `cbit, hyderabad, computer science, 2023-2027. i've shipped more things outside the syllabus than inside it, but the syllabus is why i can read a stack trace without panicking. both matter.`,
+  },
+  {
+    id: 'filmmaking',
+    title: 'films, sets and the festival',
+    category: 'hobbies & fun',
+    date: '2026-12-20',
+    body: `most of my filmmaking has happened through chhaaya, the film club at cbit. as direction associate i helped with marketing and content, assisted on short films and stage plays, and worked with creative teams on productions and promo campaigns. later, as vice president, i helped organise the annual student-led film festival - screenings, competitions, workshops, plus the unglamorous parts: judges, sponsors, faculty, student teams, hospitality. it was creative work and logistics in the same week. i'll add more here as i actually write it down.`,
   },
   {
     id: 'more-later',

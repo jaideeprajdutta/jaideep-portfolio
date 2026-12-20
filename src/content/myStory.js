@@ -19,7 +19,7 @@ export const storyChapters = [
   },
   {
     title: 'product & growth',
-    body: `somewhere along the way i realized distribution is half the product. that sent me down the growth rabbit hole - the gtm operations lab, signalbase, an agentcard growth campaign, affiliate experiments before that. i'm not a "growth hacker". i just got tired of building things and watching nobody use them. growthos is me trying to put that thinking into a system instead of a pile of notes.`,
+    body: `somewhere along the way i realized distribution is half the product. that sent me down the growth rabbit hole - affiliate experiments and landing pages first, then growthos, which is me trying to put that thinking into a system instead of a pile of notes. i'm not a "growth hacker". i just got tired of building things and watching nobody use them.`,
   },
   {
     title: "what i'm exploring now",

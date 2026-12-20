@@ -1,6 +1,6 @@
 import networkLab from '../../images/Network Lab SS.jpg';
 
-export const jobs = [
+const jobEntries = [
   {
     id: 'placement',
     company: 'placement office, cbit',
@@ -19,7 +19,7 @@ export const jobs = [
   },
   {
     id: 'ewb',
-    company: 'engineers without borders cbit',
+    company: 'engineers without borders, cbit',
     role: 'secretary',
     roles: [
       { title: 'junior coordinator', when: 'february 2025 - october 2025' },
@@ -39,7 +39,7 @@ export const jobs = [
   },
   {
     id: 'chhaaya',
-    company: 'chhaaya cbit',
+    company: 'chhaaya, cbit',
     roles: [
       {
         title: 'direction associate',
@@ -77,7 +77,7 @@ export const jobs = [
   },
   {
     id: 'celume',
-    company: 'celume studios pvt ltd',
+    company: 'celume studios private limited',
     role: 'product strategy & design intern',
     where: 'hyderabad, telangana, india · hybrid',
     when: 'june 2025 - september 2025 · 4 months',
@@ -135,3 +135,9 @@ export const jobs = [
     image: null,
   },
 ];
+
+// display order for the experience window
+const experienceOrder = ['celume', 'oasis', 'placement', 'chhaaya', 'ewb', 'spandana'];
+export const jobs = experienceOrder
+  .map(id => jobEntries.find(job => job.id === id))
+  .filter(Boolean);
